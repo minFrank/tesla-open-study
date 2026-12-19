@@ -17,7 +17,8 @@
 - `teslamotors/linux` 分支 `tesla-4.14-hw3`，commit `31b65cbdc`。
 - 宿主：WSL2 Ubuntu，`aarch64-linux-gnu-gcc` 15.2.0。
 - 配置：`make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- defconfig`。
-- 关键编译参数：`HOSTCFLAGS="-fcommon"`、`KCFLAGS="-Wno-error"`；这是适配 GCC 15 与 Linux 4.14。
+- 编译：`make -j$(nproc) ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- HOSTCFLAGS="-fcommon" KCFLAGS="-Wno-error" Image modules`。
+- 关键兼容参数：`HOSTCFLAGS="-fcommon"`、`KCFLAGS="-Wno-error"`；这是适配 GCC 15 与 Linux 4.14。
 - 产物：`Image` 19,173,888 B，`vmlinux` 220,277,568 B，318 个 `.ko`。
 - `Image` SHA-256：`2170da6e5a28fc506497b0cc30f40634526a70ca565f90225d11cd429255204f`。
 - 未在 QEMU 或实车启动。
@@ -29,6 +30,7 @@
 - 编出 `Image` 17,627,640 B、`rootfs.squashfs` 27,656,192 B、`initramfs.cpio.xz` 1,855,624 B 和 3 个 `.dtb`。
 - `rootfs.squashfs` 的原始设备节点/属主不正确；以 root 重跑 `makedevs` 等步骤后，设备节点为 2、属主为 root/www-data。
 - 只做 qemu-user 下的 busybox / openssl 用户态验证，未启动内核；QEMU 没有 Tegra186 机器模型。
+- 本轮未重新跑一遍完整 clean build；补丁顺序与 rootfs 修复见 `patches/ap-hw2/README.md`，日志为上一轮实际记录。
 
 ## ICE（Intel 座舱）
 

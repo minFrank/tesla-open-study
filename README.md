@@ -31,7 +31,15 @@ evidence/   原始运行日志
 
 - `docs/FINDINGS.md`：三轮构建的结果、环境与主要问题
 - `docs/REPRO.md`：ICE x86 构建与 QEMU 启动的复现步骤
+- `patches/ap-hw2/README.md`：AP HW2 的补丁顺序与 rootfs 修复
 - `patches/*/README.md`：各组补丁的用途
+
+按目标找过程：
+
+- AP HW3 → `docs/FINDINGS.md` + `records/hw3-verify-20261216/build.log`
+- AP HW2 → `patches/ap-hw2/README.md` + `records/ap-hw2/`
+- ICE → `docs/REPRO.md` + `patches/ice-414/` + `records/ice-414/`
+- AMD / coreboot → 未编译，仅见 `records/audit-20261216/` 与分支说明
 
 ## 上游与版本
 
@@ -50,7 +58,7 @@ evidence/   原始运行日志
 - 完整构建目录（约 278 MB）和内核、rootfs、initrd 等二进制产物；
 - 特斯拉专有二进制、Toolbox、实车数据。
 
-这样处理是为了让仓库保持可浏览、可复制。大产物的大小和 SHA-256 记录在对应 `records/*/SHA256SUMS` 与 `docs/FINDINGS.md` 中，按 `docs/REPRO.md` 可重新生成。
+这样处理是为了让仓库保持可浏览、可复制。大产物的大小和 SHA-256 记录在对应 `records/*/SHA256SUMS` 与 `docs/FINDINGS.md` 中；ICE 按 `docs/REPRO.md` 复现，AP HW2 看 `patches/ap-hw2/README.md`，AP HW3 看 `docs/FINDINGS.md`。
 
 ## 许可
 
