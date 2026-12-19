@@ -1,0 +1,1484 @@
+--- /dev/null
++++ b/src/gui/.uic/release-shared/ui_qfiledialog.h
+@@ -0,0 +338 @@
++/*
++*********************************************************************
++**
++** Copyright (C) 2015 The Qt Company Ltd.
++** Contact: http://www.qt.io/licensing/
++**
++** This file is part of the QtGui module of the Qt Toolkit.
++**
++** $QT_BEGIN_LICENSE:LGPL$
++** Commercial License Usage
++** Licensees holding valid commercial Qt licenses may use this file in
++** accordance with the commercial license agreement provided with the
++** Software or, alternatively, in accordance with the terms contained in
++** a written agreement between you and The Qt Company. For licensing terms
++** and conditions see http://www.qt.io/terms-conditions. For further
++** information use the contact form at http://www.qt.io/contact-us.
++**
++** GNU Lesser General Public License Usage
++** Alternatively, this file may be used under the terms of the GNU Lesser
++** General Public License version 2.1 or version 3 as published by the Free
++** Software Foundation and appearing in the file LICENSE.LGPLv21 and
++** LICENSE.LGPLv3 included in the packaging of this file. Please review the
++** following information to ensure the GNU Lesser General Public License
++** requirements will be met: https://www.gnu.org/licenses/lgpl.html and
++** http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html.
++**
++** As a special exception, The Qt Company gives you certain additional
++** rights. These rights are described in The Qt Company LGPL Exception
++** version 1.1, included in the file LGPL_EXCEPTION.txt in this package.
++**
++** GNU General Public License Usage
++** Alternatively, this file may be used under the terms of the GNU
++** General Public License version 3.0 as published by the Free Software
++** Foundation and appearing in the file LICENSE.GPL included in the
++** packaging of this file.  Please review the following information to
++** ensure the GNU General Public License version 3.0 requirements will be
++** met: http://www.gnu.org/copyleft/gpl.html.
++**
++** $QT_END_LICENSE$
++**
++*********************************************************************
++*/
++
++/********************************************************************************
++** Form generated from reading UI file 'qfiledialog.ui'
++**
++** Created by: Qt User Interface Compiler version 4.8.7
++**
++** WARNING! All changes made in this file will be lost when recompiling UI file!
++********************************************************************************/
++
++#ifndef UI_QFILEDIALOG_H
++#define UI_QFILEDIALOG_H
++
++#include <QtCore/QVariant>
++#include <QtGui/QAction>
++#include <QtGui/QApplication>
++#include <QtGui/QButtonGroup>
++#include <QtGui/QComboBox>
++#include <QtGui/QDialog>
++#include <QtGui/QDialogButtonBox>
++#include <QtGui/QFrame>
++#include <QtGui/QGridLayout>
++#include <QtGui/QHBoxLayout>
++#include <QtGui/QHeaderView>
++#include <QtGui/QLabel>
++#include <QtGui/QSplitter>
++#include <QtGui/QStackedWidget>
++#include <QtGui/QToolButton>
++#include <QtGui/QVBoxLayout>
++#include <QtGui/QWidget>
++#include "qfiledialog_p.h"
++#include "qsidebar_p.h"
++
++QT_BEGIN_NAMESPACE
++
++class Ui_QFileDialog
++{
++public:
++    QGridLayout *gridLayout;
++    QLabel *label;
++    QHBoxLayout *hboxLayout;
++    QFileDialogComboBox *fileDialogComboBox;
++    QToolButton *toolButton;
++    QToolButton *toolButton1;
++    QToolButton *toolButton2;
++    QToolButton *toolButton3;
++    QToolButton *toolButton4;
++    QToolButton *toolButton5;
++    QSplitter *splitter;
++    QSidebar *sidebar;
++    QFrame *frame;
++    QVBoxLayout *vboxLayout;
++    QStackedWidget *stackedWidget;
++    QWidget *widget;
++    QVBoxLayout *vboxLayout1;
++    QFileDialogListView *fileDialogListView;
++    QWidget *widget1;
++    QVBoxLayout *vboxLayout2;
++    QFileDialogTreeView *fileDialogTreeView;
++    QLabel *label1;
++    QFileDialogLineEdit *fileDialogLineEdit;
++    QDialogButtonBox *dialogButtonBox;
++    QLabel *label2;
++    QComboBox *comboBox;
++
++    void setupUi(QDialog *dialog)
++    {
++        if (dialog->objectName().isEmpty())
++            dialog->setObjectName(QString::fromUtf8("dialog"));
++        dialog->resize(521, 316);
++        dialog->setSizeGripEnabled(true);
++        gridLayout = new QGridLayout(dialog);
++        gridLayout->setObjectName(QString::fromUtf8("gridLayout"));
++        label = new QLabel(dialog);
++        label->setObjectName(QString::fromUtf8("label"));
++
++        gridLayout->addWidget(label, 0, 0, 1, 1);
++
++        hboxLayout = new QHBoxLayout();
++        hboxLayout->setObjectName(QString::fromUtf8("hboxLayout"));
++        fileDialogComboBox = new QFileDialogComboBox(dialog);
++        fileDialogComboBox->setObjectName(QString::fromUtf8("fileDialogComboBox"));
++        QSizePolicy sizePolicy;
++        sizePolicy.setHorizontalStretch(1);
++        sizePolicy.setVerticalStretch(0);
++        sizePolicy.setHeightForWidth(fileDialogComboBox->sizePolicy().hasHeightForWidth());
++        fileDialogComboBox->setSizePolicy(sizePolicy);
++        fileDialogComboBox->setMinimumSize(QSize(50, 0));
++
++        hboxLayout->addWidget(fileDialogComboBox);
++
++        toolButton = new QToolButton(dialog);
++        toolButton->setObjectName(QString::fromUtf8("toolButton"));
++
++        hboxLayout->addWidget(toolButton);
++
++        toolButton1 = new QToolButton(dialog);
++        toolButton1->setObjectName(QString::fromUtf8("toolButton1"));
++
++        hboxLayout->addWidget(toolButton1);
++
++        toolButton2 = new QToolButton(dialog);
++        toolButton2->setObjectName(QString::fromUtf8("toolButton2"));
++
++        hboxLayout->addWidget(toolButton2);
++
++        toolButton3 = new QToolButton(dialog);
++        toolButton3->setObjectName(QString::fromUtf8("toolButton3"));
++
++        hboxLayout->addWidget(toolButton3);
++
++        toolButton4 = new QToolButton(dialog);
++        toolButton4->setObjectName(QString::fromUtf8("toolButton4"));
++
++        hboxLayout->addWidget(toolButton4);
++
++        toolButton5 = new QToolButton(dialog);
++        toolButton5->setObjectName(QString::fromUtf8("toolButton5"));
++
++        hboxLayout->addWidget(toolButton5);
++
++
++        gridLayout->addLayout(hboxLayout, 0, 0, 1, 1);
++
++        splitter = new QSplitter(dialog);
++        splitter->setObjectName(QString::fromUtf8("splitter"));
++        QSizePolicy sizePolicy1;
++        sizePolicy1.setHorizontalStretch(0);
++        sizePolicy1.setVerticalStretch(0);
++        sizePolicy1.setHeightForWidth(splitter->sizePolicy().hasHeightForWidth());
++        splitter->setSizePolicy(sizePolicy1);
++        splitter->setOrientation(Qt::Horizontal);
++        sidebar = new QSidebar(splitter);
++        sidebar->setObjectName(QString::fromUtf8("sidebar"));
++        splitter->addWidget(sidebar);
++        frame = new QFrame(splitter);
++        frame->setObjectName(QString::fromUtf8("frame"));
++        frame->setFrameShape(QFrame::NoFrame);
++        frame->setFrameShadow(QFrame::Raised);
++        vboxLayout = new QVBoxLayout(frame);
++        vboxLayout->setSpacing(0);
++        vboxLayout->setObjectName(QString::fromUtf8("vboxLayout"));
++        vboxLayout->setContentsMargins(0, 0, 0, 0);
++        stackedWidget = new QStackedWidget(frame);
++        stackedWidget->setObjectName(QString::fromUtf8("stackedWidget"));
++        widget = new QWidget();
++        widget->setObjectName(QString::fromUtf8("widget"));
++        vboxLayout1 = new QVBoxLayout(widget);
++        vboxLayout1->setSpacing(0);
++        vboxLayout1->setObjectName(QString::fromUtf8("vboxLayout1"));
++        vboxLayout1->setContentsMargins(0, 0, 0, 0);
++        fileDialogListView = new QFileDialogListView(widget);
++        fileDialogListView->setObjectName(QString::fromUtf8("fileDialogListView"));
++
++        vboxLayout1->addWidget(fileDialogListView);
++
++        stackedWidget->addWidget(widget);
++        widget1 = new QWidget();
++        widget1->setObjectName(QString::fromUtf8("widget1"));
++        vboxLayout2 = new QVBoxLayout(widget1);
++        vboxLayout2->setSpacing(0);
++        vboxLayout2->setObjectName(QString::fromUtf8("vboxLayout2"));
++        vboxLayout2->setContentsMargins(0, 0, 0, 0);
++        fileDialogTreeView = new QFileDialogTreeView(widget1);
++        fileDialogTreeView->setObjectName(QString::fromUtf8("fileDialogTreeView"));
++
++        vboxLayout2->addWidget(fileDialogTreeView);
++
++        stackedWidget->addWidget(widget1);
++
++        vboxLayout->addWidget(stackedWidget);
++
++        splitter->addWidget(frame);
++
++        gridLayout->addWidget(splitter, 1, 0, 1, 1);
++
++        label1 = new QLabel(dialog);
++        label1->setObjectName(QString::fromUtf8("label1"));
++        QSizePolicy sizePolicy2;
++        sizePolicy2.setHorizontalStretch(0);
++        sizePolicy2.setVerticalStretch(0);
++        sizePolicy2.setHeightForWidth(label1->sizePolicy().hasHeightForWidth());
++        label1->setSizePolicy(sizePolicy2);
++        label1->setMinimumSize(QSize(0, 0));
++
++        gridLayout->addWidget(label1, 2, 0, 1, 1);
++
++        fileDialogLineEdit = new QFileDialogLineEdit(dialog);
++        fileDialogLineEdit->setObjectName(QString::fromUtf8("fileDialogLineEdit"));
++        sizePolicy.setHeightForWidth(fileDialogLineEdit->sizePolicy().hasHeightForWidth());
++        fileDialogLineEdit->setSizePolicy(sizePolicy);
++
++        gridLayout->addWidget(fileDialogLineEdit, 2, 0, 1, 1);
++
++        dialogButtonBox = new QDialogButtonBox(dialog);
++        dialogButtonBox->setObjectName(QString::fromUtf8("dialogButtonBox"));
++        dialogButtonBox->setOrientation(Qt::Vertical);
++        dialogButtonBox->setStandardButtons(QDialogButtonBox::Cancel|QDialogButtonBox::NoButton|QDialogButtonBox::Ok);
++
++        gridLayout->addWidget(dialogButtonBox, 0, 0, 2, 1);
++
++        label2 = new QLabel(dialog);
++        label2->setObjectName(QString::fromUtf8("label2"));
++        QSizePolicy sizePolicy3;
++        sizePolicy3.setHorizontalStretch(0);
++        sizePolicy3.setVerticalStretch(0);
++        sizePolicy3.setHeightForWidth(label2->sizePolicy().hasHeightForWidth());
++        label2->setSizePolicy(sizePolicy3);
++
++        gridLayout->addWidget(label2, 3, 0, 1, 1);
++
++        comboBox = new QComboBox(dialog);
++        comboBox->setObjectName(QString::fromUtf8("comboBox"));
++        sizePolicy3.setHeightForWidth(comboBox->sizePolicy().hasHeightForWidth());
++        comboBox->setSizePolicy(sizePolicy3);
++
++        gridLayout->addWidget(comboBox, 3, 0, 1, 1);
++
++
++        retranslateUi(dialog);
++
++        stackedWidget->setCurrentIndex(0);
++
++
++        QMetaObject::connectSlotsByName(dialog);
++    } // setupUi
++
++    void retranslateUi(QDialog *dialog)
++    {
++        label->setText(QApplication::translate("QFileDialog", "Look in:", 0, QApplication::UnicodeUTF8));
++#ifndef QT_NO_TOOLTIP
++        toolButton->setToolTip(QApplication::translate("QFileDialog", "Back", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_TOOLTIP
++#ifndef QT_NO_ACCESSIBILITY
++        toolButton->setAccessibleName(QApplication::translate("QFileDialog", "Back", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++#ifndef QT_NO_ACCESSIBILITY
++        toolButton->setAccessibleDescription(QApplication::translate("QFileDialog", "Go back", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++#ifndef QT_NO_TOOLTIP
++        toolButton1->setToolTip(QApplication::translate("QFileDialog", "Forward", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_TOOLTIP
++#ifndef QT_NO_ACCESSIBILITY
++        toolButton1->setAccessibleName(QApplication::translate("QFileDialog", "Forward", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++#ifndef QT_NO_ACCESSIBILITY
++        toolButton1->setAccessibleDescription(QApplication::translate("QFileDialog", "Go forward", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++#ifndef QT_NO_TOOLTIP
++        toolButton2->setToolTip(QApplication::translate("QFileDialog", "Parent Directory", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_TOOLTIP
++#ifndef QT_NO_ACCESSIBILITY
++        toolButton2->setAccessibleName(QApplication::translate("QFileDialog", "Parent Directory", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++#ifndef QT_NO_ACCESSIBILITY
++        toolButton2->setAccessibleDescription(QApplication::translate("QFileDialog", "Go to the parent directory", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++#ifndef QT_NO_TOOLTIP
++        toolButton3->setToolTip(QApplication::translate("QFileDialog", "Create New Folder", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_TOOLTIP
++#ifndef QT_NO_ACCESSIBILITY
++        toolButton3->setAccessibleName(QApplication::translate("QFileDialog", "Create New Folder", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++#ifndef QT_NO_ACCESSIBILITY
++        toolButton3->setAccessibleDescription(QApplication::translate("QFileDialog", "Create a New Folder", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++#ifndef QT_NO_TOOLTIP
++        toolButton4->setToolTip(QApplication::translate("QFileDialog", "List View", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_TOOLTIP
++#ifndef QT_NO_ACCESSIBILITY
++        toolButton4->setAccessibleName(QApplication::translate("QFileDialog", "List View", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++#ifndef QT_NO_ACCESSIBILITY
++        toolButton4->setAccessibleDescription(QApplication::translate("QFileDialog", "Change to list view mode", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++#ifndef QT_NO_TOOLTIP
++        toolButton5->setToolTip(QApplication::translate("QFileDialog", "Detail View", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_TOOLTIP
++#ifndef QT_NO_ACCESSIBILITY
++        toolButton5->setAccessibleName(QApplication::translate("QFileDialog", "Detail View", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++#ifndef QT_NO_ACCESSIBILITY
++        toolButton5->setAccessibleDescription(QApplication::translate("QFileDialog", "Change to detail view mode", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++        label2->setText(QApplication::translate("QFileDialog", "Files of type:", 0, QApplication::UnicodeUTF8));
++        Q_UNUSED(dialog);
++    } // retranslateUi
++
++};
++
++namespace Ui {
++    class QFileDialog: public Ui_QFileDialog {};
++} // namespace Ui
++
++QT_END_NAMESPACE
++
++#endif // UI_QFILEDIALOG_H
+--- /dev/null
++++ b/src/gui/.uic/release-shared/ui_qprintwidget.h
+@@ -0,0 +186 @@
++/********************************************************************************
++** Form generated from reading UI file 'qprintwidget.ui'
++**
++** Created by: Qt User Interface Compiler version 4.8.7
++**
++** WARNING! All changes made in this file will be lost when recompiling UI file!
++********************************************************************************/
++
++#ifndef UI_QPRINTWIDGET_H
++#define UI_QPRINTWIDGET_H
++
++#include <QtCore/QVariant>
++#include <QtGui/QAction>
++#include <QtGui/QApplication>
++#include <QtGui/QButtonGroup>
++#include <QtGui/QCheckBox>
++#include <QtGui/QComboBox>
++#include <QtGui/QGridLayout>
++#include <QtGui/QGroupBox>
++#include <QtGui/QHBoxLayout>
++#include <QtGui/QHeaderView>
++#include <QtGui/QLabel>
++#include <QtGui/QLineEdit>
++#include <QtGui/QPushButton>
++#include <QtGui/QToolButton>
++#include <QtGui/QWidget>
++
++QT_BEGIN_NAMESPACE
++
++class Ui_QPrintWidget
++{
++public:
++    QHBoxLayout *hboxLayout;
++    QGroupBox *groupBox;
++    QGridLayout *gridLayout;
++    QLabel *label;
++    QComboBox *comboBox;
++    QPushButton *pushButton;
++    QLabel *label1;
++    QLabel *label2;
++    QCheckBox *checkBox;
++    QLabel *label3;
++    QLabel *label4;
++    QLabel *label5;
++    QHBoxLayout *hboxLayout1;
++    QLineEdit *lineEdit;
++    QToolButton *toolButton;
++
++    QGroupBox *printerGroup;
++    QComboBox *printers;
++    QPushButton *properties;
++    QLabel *label_2;
++    QLabel *location;
++    QCheckBox *preview;
++    QLabel *label_3;
++    QLabel *type;
++    QLabel *lOutput;
++    QLineEdit *filename;
++    QToolButton *fileBrowser;
++
++    void setupUi(QWidget *widget)
++    {
++        if (widget->objectName().isEmpty())
++            widget->setObjectName(QString::fromUtf8("widget"));
++        widget->resize(443, 175);
++        hboxLayout = new QHBoxLayout(widget);
++        hboxLayout->setContentsMargins(0, 0, 0, 0);
++        hboxLayout->setObjectName(QString::fromUtf8("hboxLayout"));
++        groupBox = new QGroupBox(widget);
++        groupBox->setObjectName(QString::fromUtf8("groupBox"));
++        gridLayout = new QGridLayout(groupBox);
++        gridLayout->setObjectName(QString::fromUtf8("gridLayout"));
++        label = new QLabel(groupBox);
++        label->setObjectName(QString::fromUtf8("label"));
++
++        gridLayout->addWidget(label, 0, 0, 1, 1);
++
++        comboBox = new QComboBox(groupBox);
++        comboBox->setObjectName(QString::fromUtf8("comboBox"));
++        QSizePolicy sizePolicy;
++        sizePolicy.setHorizontalStretch(3);
++        sizePolicy.setVerticalStretch(0);
++        sizePolicy.setHeightForWidth(comboBox->sizePolicy().hasHeightForWidth());
++        comboBox->setSizePolicy(sizePolicy);
++
++        gridLayout->addWidget(comboBox, 0, 0, 1, 1);
++
++        pushButton = new QPushButton(groupBox);
++        pushButton->setObjectName(QString::fromUtf8("pushButton"));
++        QSizePolicy sizePolicy1;
++        sizePolicy1.setHorizontalStretch(1);
++        sizePolicy1.setVerticalStretch(0);
++        sizePolicy1.setHeightForWidth(pushButton->sizePolicy().hasHeightForWidth());
++        pushButton->setSizePolicy(sizePolicy1);
++
++        gridLayout->addWidget(pushButton, 0, 0, 1, 1);
++
++        label1 = new QLabel(groupBox);
++        label1->setObjectName(QString::fromUtf8("label1"));
++
++        gridLayout->addWidget(label1, 1, 0, 1, 1);
++
++        label2 = new QLabel(groupBox);
++        label2->setObjectName(QString::fromUtf8("label2"));
++
++        gridLayout->addWidget(label2, 1, 0, 1, 1);
++
++        checkBox = new QCheckBox(groupBox);
++        checkBox->setObjectName(QString::fromUtf8("checkBox"));
++
++        gridLayout->addWidget(checkBox, 1, 0, 1, 1);
++
++        label3 = new QLabel(groupBox);
++        label3->setObjectName(QString::fromUtf8("label3"));
++
++        gridLayout->addWidget(label3, 2, 0, 1, 1);
++
++        label4 = new QLabel(groupBox);
++        label4->setObjectName(QString::fromUtf8("label4"));
++
++        gridLayout->addWidget(label4, 2, 0, 1, 1);
++
++        label5 = new QLabel(groupBox);
++        label5->setObjectName(QString::fromUtf8("label5"));
++
++        gridLayout->addWidget(label5, 3, 0, 1, 1);
++
++        hboxLayout1 = new QHBoxLayout();
++        hboxLayout1->setObjectName(QString::fromUtf8("hboxLayout1"));
++        lineEdit = new QLineEdit(groupBox);
++        lineEdit->setObjectName(QString::fromUtf8("lineEdit"));
++
++        hboxLayout1->addWidget(lineEdit);
++
++        toolButton = new QToolButton(groupBox);
++        toolButton->setObjectName(QString::fromUtf8("toolButton"));
++
++        hboxLayout1->addWidget(toolButton);
++
++
++        gridLayout->addLayout(hboxLayout1, 3, 0, 1, 1);
++
++
++        hboxLayout->addWidget(groupBox);
++
++#ifndef QT_NO_SHORTCUT
++#endif // QT_NO_SHORTCUT
++
++        printerGroup = groupBox;
++        printers = comboBox;
++        properties = pushButton;
++        label_2 = label1;
++        location = label2;
++        preview = checkBox;
++        label_3 = label3;
++        type = label4;
++        lOutput = label5;
++        filename = lineEdit;
++        fileBrowser = toolButton;
++        retranslateUi(widget);
++
++        QMetaObject::connectSlotsByName(widget);
++    } // setupUi
++
++    void retranslateUi(QWidget *widget)
++    {
++        widget->setWindowTitle(QApplication::translate("QPrintWidget", "Form", 0, QApplication::UnicodeUTF8));
++        groupBox->setTitle(QApplication::translate("QPrintWidget", "Printer", 0, QApplication::UnicodeUTF8));
++        label->setText(QApplication::translate("QPrintWidget", "&Name:", 0, QApplication::UnicodeUTF8));
++        pushButton->setText(QApplication::translate("QPrintWidget", "P&roperties", 0, QApplication::UnicodeUTF8));
++        label1->setText(QApplication::translate("QPrintWidget", "Location:", 0, QApplication::UnicodeUTF8));
++        checkBox->setText(QApplication::translate("QPrintWidget", "Preview", 0, QApplication::UnicodeUTF8));
++        label3->setText(QApplication::translate("QPrintWidget", "Type:", 0, QApplication::UnicodeUTF8));
++        label5->setText(QApplication::translate("QPrintWidget", "Output &file:", 0, QApplication::UnicodeUTF8));
++        toolButton->setText(QApplication::translate("QPrintWidget", "...", 0, QApplication::UnicodeUTF8));
++    } // retranslateUi
++
++};
++
++namespace Ui {
++    class QPrintWidget: public Ui_QPrintWidget {};
++} // namespace Ui
++
++QT_END_NAMESPACE
++
++#endif // UI_QPRINTWIDGET_H
+--- /dev/null
++++ b/src/gui/.uic/release-shared/ui_qprintpropertieswidget.h
+@@ -0,0 +106 @@
++/********************************************************************************
++** Form generated from reading UI file 'qprintpropertieswidget.ui'
++**
++** Created by: Qt User Interface Compiler version 4.8.7
++**
++** WARNING! All changes made in this file will be lost when recompiling UI file!
++********************************************************************************/
++
++#ifndef UI_QPRINTPROPERTIESWIDGET_H
++#define UI_QPRINTPROPERTIESWIDGET_H
++
++#include <QtCore/QVariant>
++#include <QtGui/QAction>
++#include <QtGui/QApplication>
++#include <QtGui/QButtonGroup>
++#include <QtGui/QHBoxLayout>
++#include <QtGui/QHeaderView>
++#include <QtGui/QTabWidget>
++#include <QtGui/QTreeView>
++#include <QtGui/QVBoxLayout>
++#include <QtGui/QWidget>
++#include "qpagesetupdialog_unix_p.h"
++
++QT_BEGIN_NAMESPACE
++
++class Ui_QPrintPropertiesWidget
++{
++public:
++    QVBoxLayout *vboxLayout;
++    QTabWidget *tabWidget;
++    QWidget *widget1;
++    QHBoxLayout *hboxLayout;
++    QPageSetupWidget *pageSetupWidget;
++    QWidget *widget2;
++    QHBoxLayout *hboxLayout1;
++    QTreeView *treeView;
++
++    QTabWidget *tabs;
++    QWidget *tabPage;
++    QPageSetupWidget *pageSetup;
++    QWidget *cupsPropertiesPage;
++
++    void setupUi(QWidget *widget)
++    {
++        if (widget->objectName().isEmpty())
++            widget->setObjectName(QString::fromUtf8("widget"));
++        widget->resize(396, 288);
++        vboxLayout = new QVBoxLayout(widget);
++        vboxLayout->setContentsMargins(0, 0, 0, 0);
++        vboxLayout->setObjectName(QString::fromUtf8("vboxLayout"));
++        tabWidget = new QTabWidget(widget);
++        tabWidget->setObjectName(QString::fromUtf8("tabWidget"));
++        widget1 = new QWidget();
++        widget1->setObjectName(QString::fromUtf8("widget1"));
++        widget1->setGeometry(QRect(0, 0, 392, 261));
++        hboxLayout = new QHBoxLayout(widget1);
++        hboxLayout->setObjectName(QString::fromUtf8("hboxLayout"));
++        pageSetupWidget = new QPageSetupWidget(widget1);
++        pageSetupWidget->setObjectName(QString::fromUtf8("pageSetupWidget"));
++
++        hboxLayout->addWidget(pageSetupWidget);
++
++        tabWidget->addTab(widget1, QString());
++        widget2 = new QWidget();
++        widget2->setObjectName(QString::fromUtf8("widget2"));
++        hboxLayout1 = new QHBoxLayout(widget2);
++        hboxLayout1->setObjectName(QString::fromUtf8("hboxLayout1"));
++        treeView = new QTreeView(widget2);
++        treeView->setObjectName(QString::fromUtf8("treeView"));
++        treeView->setAlternatingRowColors(true);
++
++        hboxLayout1->addWidget(treeView);
++
++        tabWidget->addTab(widget2, QString());
++
++        vboxLayout->addWidget(tabWidget);
++
++
++        tabs = tabWidget;
++        tabPage = widget1;
++        pageSetup = pageSetupWidget;
++        cupsPropertiesPage = widget2;
++        retranslateUi(widget);
++
++        tabWidget->setCurrentIndex(0);
++
++
++        QMetaObject::connectSlotsByName(widget);
++    } // setupUi
++
++    void retranslateUi(QWidget *widget)
++    {
++        widget->setWindowTitle(QApplication::translate("QPrintPropertiesWidget", "Form", 0, QApplication::UnicodeUTF8));
++        tabWidget->setTabText(tabWidget->indexOf(widget1), QApplication::translate("QPrintPropertiesWidget", "Page", 0, QApplication::UnicodeUTF8));
++        tabWidget->setTabText(tabWidget->indexOf(widget2), QApplication::translate("QPrintPropertiesWidget", "Advanced", 0, QApplication::UnicodeUTF8));
++    } // retranslateUi
++
++};
++
++namespace Ui {
++    class QPrintPropertiesWidget: public Ui_QPrintPropertiesWidget {};
++} // namespace Ui
++
++QT_END_NAMESPACE
++
++#endif // UI_QPRINTPROPERTIESWIDGET_H
+--- /dev/null
++++ b/src/gui/.uic/release-shared/ui_qprintsettingsoutput.h
+@@ -0,0 +360 @@
++/********************************************************************************
++** Form generated from reading UI file 'qprintsettingsoutput.ui'
++**
++** Created by: Qt User Interface Compiler version 4.8.7
++**
++** WARNING! All changes made in this file will be lost when recompiling UI file!
++********************************************************************************/
++
++#ifndef UI_QPRINTSETTINGSOUTPUT_H
++#define UI_QPRINTSETTINGSOUTPUT_H
++
++#include <QtCore/QVariant>
++#include <QtGui/QAction>
++#include <QtGui/QApplication>
++#include <QtGui/QButtonGroup>
++#include <QtGui/QCheckBox>
++#include <QtGui/QGridLayout>
++#include <QtGui/QGroupBox>
++#include <QtGui/QHBoxLayout>
++#include <QtGui/QHeaderView>
++#include <QtGui/QLabel>
++#include <QtGui/QRadioButton>
++#include <QtGui/QSpacerItem>
++#include <QtGui/QSpinBox>
++#include <QtGui/QTabWidget>
++#include <QtGui/QVBoxLayout>
++#include <QtGui/QWidget>
++
++QT_BEGIN_NAMESPACE
++
++class Ui_QPrintSettingsOutput
++{
++public:
++    QHBoxLayout *hboxLayout;
++    QTabWidget *tabWidget;
++    QWidget *widget1;
++    QHBoxLayout *hboxLayout1;
++    QGroupBox *groupBox;
++    QVBoxLayout *vboxLayout;
++    QRadioButton *radioButton;
++    QHBoxLayout *hboxLayout2;
++    QRadioButton *radioButton1;
++    QSpinBox *spinBox;
++    QLabel *label;
++    QSpinBox *spinBox1;
++    QSpacerItem *spacerItem;
++    QRadioButton *radioButton2;
++    QRadioButton *radioButton3;
++    QSpacerItem *verticalSpacer;
++    QGroupBox *groupBox1;
++    QGridLayout *gridLayout;
++    QLabel *label1;
++    QSpinBox *spinBox2;
++    QSpacerItem *horizontalSpacer;
++    QCheckBox *checkBox;
++    QLabel *label2;
++    QCheckBox *checkBox1;
++    QSpacerItem *verticalSpacer_2;
++    QWidget *widget2;
++    QGridLayout *gridLayout1;
++    QGroupBox *groupBox2;
++    QGridLayout *gridLayout2;
++    QSpacerItem *verticalSpacer_6;
++    QRadioButton *radioButton4;
++    QLabel *label3;
++    QRadioButton *radioButton5;
++    QGroupBox *groupBox3;
++    QVBoxLayout *vboxLayout1;
++    QRadioButton *radioButton6;
++    QRadioButton *radioButton7;
++    QRadioButton *radioButton8;
++    QSpacerItem *verticalSpacer_42;
++
++    QTabWidget *tabs;
++    QWidget *copiesTab;
++    QGroupBox *gbPrintRange;
++    QRadioButton *printAll;
++    QRadioButton *printRange;
++    QSpinBox *from;
++    QLabel *label_3;
++    QSpinBox *to;
++    QRadioButton *printCurrentPage;
++    QRadioButton *printSelection;
++    QSpinBox *copies;
++    QCheckBox *collate;
++    QLabel *outputIcon;
++    QCheckBox *reverse;
++    QWidget *optionsTab;
++    QGroupBox *colorMode;
++    QRadioButton *color;
++    QLabel *colorIcon;
++    QRadioButton *grayscale;
++    QGroupBox *duplex;
++    QRadioButton *noDuplex;
++    QRadioButton *duplexLong;
++    QRadioButton *duplexShort;
++
++    void setupUi(QWidget *widget)
++    {
++        if (widget->objectName().isEmpty())
++            widget->setObjectName(QString::fromUtf8("widget"));
++        widget->resize(426, 171);
++        hboxLayout = new QHBoxLayout(widget);
++        hboxLayout->setContentsMargins(0, 0, 0, 0);
++        hboxLayout->setObjectName(QString::fromUtf8("hboxLayout"));
++        tabWidget = new QTabWidget(widget);
++        tabWidget->setObjectName(QString::fromUtf8("tabWidget"));
++        widget1 = new QWidget();
++        widget1->setObjectName(QString::fromUtf8("widget1"));
++        hboxLayout1 = new QHBoxLayout(widget1);
++        hboxLayout1->setObjectName(QString::fromUtf8("hboxLayout1"));
++        groupBox = new QGroupBox(widget1);
++        groupBox->setObjectName(QString::fromUtf8("groupBox"));
++        QSizePolicy sizePolicy;
++        sizePolicy.setHorizontalStretch(0);
++        sizePolicy.setVerticalStretch(0);
++        sizePolicy.setHeightForWidth(groupBox->sizePolicy().hasHeightForWidth());
++        groupBox->setSizePolicy(sizePolicy);
++        vboxLayout = new QVBoxLayout(groupBox);
++        vboxLayout->setSpacing(4);
++        vboxLayout->setContentsMargins(6, 6, 6, 6);
++        vboxLayout->setObjectName(QString::fromUtf8("vboxLayout"));
++        radioButton = new QRadioButton(groupBox);
++        radioButton->setObjectName(QString::fromUtf8("radioButton"));
++        radioButton->setChecked(true);
++
++        vboxLayout->addWidget(radioButton);
++
++        hboxLayout2 = new QHBoxLayout();
++#ifndef Q_OS_MAC
++        hboxLayout2->setSpacing(6);
++#endif
++        hboxLayout2->setContentsMargins(0, 0, 0, 0);
++        hboxLayout2->setObjectName(QString::fromUtf8("hboxLayout2"));
++        radioButton1 = new QRadioButton(groupBox);
++        radioButton1->setObjectName(QString::fromUtf8("radioButton1"));
++
++        hboxLayout2->addWidget(radioButton1);
++
++        spinBox = new QSpinBox(groupBox);
++        spinBox->setObjectName(QString::fromUtf8("spinBox"));
++        spinBox->setEnabled(false);
++        spinBox->setMinimum(1);
++        spinBox->setMaximum(999);
++
++        hboxLayout2->addWidget(spinBox);
++
++        label = new QLabel(groupBox);
++        label->setObjectName(QString::fromUtf8("label"));
++
++        hboxLayout2->addWidget(label);
++
++        spinBox1 = new QSpinBox(groupBox);
++        spinBox1->setObjectName(QString::fromUtf8("spinBox1"));
++        spinBox1->setEnabled(false);
++        spinBox1->setMinimum(1);
++        spinBox1->setMaximum(999);
++
++        hboxLayout2->addWidget(spinBox1);
++
++        spacerItem = new QSpacerItem(0, 20, QSizePolicy::Expanding, QSizePolicy::Minimum);
++
++        hboxLayout2->addItem(spacerItem);
++
++
++        vboxLayout->addLayout(hboxLayout2);
++
++        radioButton2 = new QRadioButton(groupBox);
++        radioButton2->setObjectName(QString::fromUtf8("radioButton2"));
++
++        vboxLayout->addWidget(radioButton2);
++
++        radioButton3 = new QRadioButton(groupBox);
++        radioButton3->setObjectName(QString::fromUtf8("radioButton3"));
++
++        vboxLayout->addWidget(radioButton3);
++
++        verticalSpacer = new QSpacerItem(1, 1, QSizePolicy::Minimum, QSizePolicy::Expanding);
++
++        vboxLayout->addItem(verticalSpacer);
++
++
++        hboxLayout1->addWidget(groupBox);
++
++        groupBox1 = new QGroupBox(widget1);
++        groupBox1->setObjectName(QString::fromUtf8("groupBox1"));
++        gridLayout = new QGridLayout(groupBox1);
++        gridLayout->setObjectName(QString::fromUtf8("gridLayout"));
++        label1 = new QLabel(groupBox1);
++        label1->setObjectName(QString::fromUtf8("label1"));
++
++        gridLayout->addWidget(label1, 0, 0, 1, 1);
++
++        spinBox2 = new QSpinBox(groupBox1);
++        spinBox2->setObjectName(QString::fromUtf8("spinBox2"));
++        spinBox2->setMinimum(1);
++        spinBox2->setMaximum(999);
++
++        gridLayout->addWidget(spinBox2, 0, 0, 1, 1);
++
++        horizontalSpacer = new QSpacerItem(91, 20, QSizePolicy::Expanding, QSizePolicy::Minimum);
++
++        gridLayout->addItem(horizontalSpacer, 0, 0, 1, 1);
++
++        checkBox = new QCheckBox(groupBox1);
++        checkBox->setObjectName(QString::fromUtf8("checkBox"));
++
++        gridLayout->addWidget(checkBox, 1, 0, 1, 1);
++
++        label2 = new QLabel(groupBox1);
++        label2->setObjectName(QString::fromUtf8("label2"));
++        QSizePolicy sizePolicy1;
++        sizePolicy1.setHorizontalStretch(0);
++        sizePolicy1.setVerticalStretch(0);
++        sizePolicy1.setHeightForWidth(label2->sizePolicy().hasHeightForWidth());
++        label2->setSizePolicy(sizePolicy1);
++
++        gridLayout->addWidget(label2, 1, 0, 1, 1);
++
++        checkBox1 = new QCheckBox(groupBox1);
++        checkBox1->setObjectName(QString::fromUtf8("checkBox1"));
++
++        gridLayout->addWidget(checkBox1, 2, 0, 1, 1);
++
++        verticalSpacer_2 = new QSpacerItem(0, 1, QSizePolicy::Minimum, QSizePolicy::Expanding);
++
++        gridLayout->addItem(verticalSpacer_2, 3, 0, 1, 1);
++
++
++        hboxLayout1->addWidget(groupBox1);
++
++        tabWidget->addTab(widget1, QString());
++        widget2 = new QWidget();
++        widget2->setObjectName(QString::fromUtf8("widget2"));
++        gridLayout1 = new QGridLayout(widget2);
++        gridLayout1->setObjectName(QString::fromUtf8("gridLayout1"));
++        groupBox2 = new QGroupBox(widget2);
++        groupBox2->setObjectName(QString::fromUtf8("groupBox2"));
++        gridLayout2 = new QGridLayout(groupBox2);
++        gridLayout2->setObjectName(QString::fromUtf8("gridLayout2"));
++        verticalSpacer_6 = new QSpacerItem(1, 0, QSizePolicy::Minimum, QSizePolicy::Expanding);
++
++        gridLayout2->addItem(verticalSpacer_6, 2, 0, 1, 1);
++
++        radioButton4 = new QRadioButton(groupBox2);
++        radioButton4->setObjectName(QString::fromUtf8("radioButton4"));
++
++        gridLayout2->addWidget(radioButton4, 0, 0, 1, 1);
++
++        label3 = new QLabel(groupBox2);
++        label3->setObjectName(QString::fromUtf8("label3"));
++
++        gridLayout2->addWidget(label3, 0, 0, 1, 1);
++
++        radioButton5 = new QRadioButton(groupBox2);
++        radioButton5->setObjectName(QString::fromUtf8("radioButton5"));
++
++        gridLayout2->addWidget(radioButton5, 1, 0, 1, 1);
++
++
++        gridLayout1->addWidget(groupBox2, 0, 0, 1, 1);
++
++        groupBox3 = new QGroupBox(widget2);
++        groupBox3->setObjectName(QString::fromUtf8("groupBox3"));
++        vboxLayout1 = new QVBoxLayout(groupBox3);
++        vboxLayout1->setObjectName(QString::fromUtf8("vboxLayout1"));
++        radioButton6 = new QRadioButton(groupBox3);
++        radioButton6->setObjectName(QString::fromUtf8("radioButton6"));
++        radioButton6->setChecked(true);
++
++        vboxLayout1->addWidget(radioButton6);
++
++        radioButton7 = new QRadioButton(groupBox3);
++        radioButton7->setObjectName(QString::fromUtf8("radioButton7"));
++
++        vboxLayout1->addWidget(radioButton7);
++
++        radioButton8 = new QRadioButton(groupBox3);
++        radioButton8->setObjectName(QString::fromUtf8("radioButton8"));
++
++        vboxLayout1->addWidget(radioButton8);
++
++        verticalSpacer_42 = new QSpacerItem(1, 0, QSizePolicy::Minimum, QSizePolicy::Expanding);
++
++        vboxLayout1->addItem(verticalSpacer_42);
++
++
++        gridLayout1->addWidget(groupBox3, 0, 0, 1, 1);
++
++        tabWidget->addTab(widget2, QString());
++
++        hboxLayout->addWidget(tabWidget);
++
++#ifndef QT_NO_SHORTCUT
++#endif // QT_NO_SHORTCUT
++
++        tabs = tabWidget;
++        copiesTab = widget1;
++        gbPrintRange = groupBox;
++        printAll = radioButton;
++        printRange = radioButton1;
++        from = spinBox;
++        label_3 = label;
++        to = spinBox1;
++        printCurrentPage = radioButton2;
++        printSelection = radioButton3;
++        copies = spinBox2;
++        collate = checkBox;
++        outputIcon = label2;
++        reverse = checkBox1;
++        optionsTab = widget2;
++        colorMode = groupBox2;
++        color = radioButton4;
++        colorIcon = label3;
++        grayscale = radioButton5;
++        duplex = groupBox3;
++        noDuplex = radioButton6;
++        duplexLong = radioButton7;
++        duplexShort = radioButton8;
++        retranslateUi(widget);
++
++        tabWidget->setCurrentIndex(0);
++
++
++        QMetaObject::connectSlotsByName(widget);
++    } // setupUi
++
++    void retranslateUi(QWidget *widget)
++    {
++        widget->setWindowTitle(QApplication::translate("QPrintSettingsOutput", "Form", 0, QApplication::UnicodeUTF8));
++        groupBox->setTitle(QApplication::translate("QPrintSettingsOutput", "Print range", 0, QApplication::UnicodeUTF8));
++        radioButton->setText(QApplication::translate("QPrintSettingsOutput", "Print all", 0, QApplication::UnicodeUTF8));
++        radioButton1->setText(QApplication::translate("QPrintSettingsOutput", "Pages from", 0, QApplication::UnicodeUTF8));
++        label->setText(QApplication::translate("QPrintSettingsOutput", "to", 0, QApplication::UnicodeUTF8));
++        radioButton2->setText(QApplication::translate("QPrintSettingsOutput", "Current Page", 0, QApplication::UnicodeUTF8));
++        radioButton3->setText(QApplication::translate("QPrintSettingsOutput", "Selection", 0, QApplication::UnicodeUTF8));
++        groupBox1->setTitle(QApplication::translate("QPrintSettingsOutput", "Output Settings", 0, QApplication::UnicodeUTF8));
++        label1->setText(QApplication::translate("QPrintSettingsOutput", "Copies:", 0, QApplication::UnicodeUTF8));
++        checkBox->setText(QApplication::translate("QPrintSettingsOutput", "Collate", 0, QApplication::UnicodeUTF8));
++        checkBox1->setText(QApplication::translate("QPrintSettingsOutput", "Reverse", 0, QApplication::UnicodeUTF8));
++        tabWidget->setTabText(tabWidget->indexOf(widget1), QApplication::translate("QPrintSettingsOutput", "Copies", 0, QApplication::UnicodeUTF8));
++        groupBox2->setTitle(QApplication::translate("QPrintSettingsOutput", "Color Mode", 0, QApplication::UnicodeUTF8));
++        radioButton4->setText(QApplication::translate("QPrintSettingsOutput", "Color", 0, QApplication::UnicodeUTF8));
++        radioButton5->setText(QApplication::translate("QPrintSettingsOutput", "Grayscale", 0, QApplication::UnicodeUTF8));
++        groupBox3->setTitle(QApplication::translate("QPrintSettingsOutput", "Duplex Printing", 0, QApplication::UnicodeUTF8));
++        radioButton6->setText(QApplication::translate("QPrintSettingsOutput", "None", 0, QApplication::UnicodeUTF8));
++        radioButton7->setText(QApplication::translate("QPrintSettingsOutput", "Long side", 0, QApplication::UnicodeUTF8));
++        radioButton8->setText(QApplication::translate("QPrintSettingsOutput", "Short side", 0, QApplication::UnicodeUTF8));
++        tabWidget->setTabText(tabWidget->indexOf(widget2), QApplication::translate("QPrintSettingsOutput", "Options", 0, QApplication::UnicodeUTF8));
++    } // retranslateUi
++
++};
++
++namespace Ui {
++    class QPrintSettingsOutput: public Ui_QPrintSettingsOutput {};
++} // namespace Ui
++
++QT_END_NAMESPACE
++
++#endif // UI_QPRINTSETTINGSOUTPUT_H
+--- /dev/null
++++ b/src/gui/.uic/release-shared/ui_qpagesetupwidget.h
+@@ -0,0 +355 @@
++/********************************************************************************
++** Form generated from reading UI file 'qpagesetupwidget.ui'
++**
++** Created by: Qt User Interface Compiler version 4.8.7
++**
++** WARNING! All changes made in this file will be lost when recompiling UI file!
++********************************************************************************/
++
++#ifndef UI_QPAGESETUPWIDGET_H
++#define UI_QPAGESETUPWIDGET_H
++
++#include <QtCore/QVariant>
++#include <QtGui/QAction>
++#include <QtGui/QApplication>
++#include <QtGui/QButtonGroup>
++#include <QtGui/QComboBox>
++#include <QtGui/QDoubleSpinBox>
++#include <QtGui/QGridLayout>
++#include <QtGui/QGroupBox>
++#include <QtGui/QHBoxLayout>
++#include <QtGui/QHeaderView>
++#include <QtGui/QLabel>
++#include <QtGui/QRadioButton>
++#include <QtGui/QSpacerItem>
++#include <QtGui/QVBoxLayout>
++#include <QtGui/QWidget>
++
++QT_BEGIN_NAMESPACE
++
++class Ui_QPageSetupWidget
++{
++public:
++    QGridLayout *gridLayout;
++    QHBoxLayout *hboxLayout;
++    QComboBox *comboBox;
++    QSpacerItem *horizontalSpacer_3;
++    QGroupBox *groupBox;
++    QGridLayout *gridLayout1;
++    QLabel *label;
++    QComboBox *comboBox1;
++    QLabel *label1;
++    QHBoxLayout *hboxLayout1;
++    QDoubleSpinBox *doubleSpinBox;
++    QLabel *label2;
++    QDoubleSpinBox *doubleSpinBox1;
++    QLabel *label3;
++    QComboBox *comboBox2;
++    QSpacerItem *horizontalSpacer_4;
++    QGroupBox *groupBox1;
++    QVBoxLayout *vboxLayout;
++    QRadioButton *radioButton;
++    QRadioButton *radioButton1;
++    QRadioButton *radioButton2;
++    QRadioButton *radioButton3;
++    QSpacerItem *verticalSpacer_5;
++    QWidget *widget1;
++    QGroupBox *groupBox2;
++    QHBoxLayout *hboxLayout2;
++    QGridLayout *gridLayout2;
++    QDoubleSpinBox *doubleSpinBox2;
++    QHBoxLayout *hboxLayout3;
++    QSpacerItem *horizontalSpacer_7;
++    QDoubleSpinBox *doubleSpinBox3;
++    QSpacerItem *horizontalSpacer;
++    QDoubleSpinBox *doubleSpinBox4;
++    QSpacerItem *horizontalSpacer_8;
++    QDoubleSpinBox *doubleSpinBox5;
++    QSpacerItem *horizontalSpacer_2;
++    QSpacerItem *horizontalSpacer_5;
++    QSpacerItem *verticalSpacer;
++
++    QComboBox *unit;
++    QGroupBox *groupBox_2;
++    QLabel *pageSizeLabel;
++    QComboBox *paperSize;
++    QLabel *widthLabel;
++    QDoubleSpinBox *paperWidth;
++    QLabel *heightLabel;
++    QDoubleSpinBox *paperHeight;
++    QLabel *paperSourceLabel;
++    QComboBox *paperSource;
++    QGroupBox *groupBox_3;
++    QRadioButton *portrait;
++    QRadioButton *landscape;
++    QRadioButton *reverseLandscape;
++    QRadioButton *reversePortrait;
++    QWidget *preview;
++    QDoubleSpinBox *topMargin;
++    QDoubleSpinBox *leftMargin;
++    QDoubleSpinBox *rightMargin;
++    QDoubleSpinBox *bottomMargin;
++
++    void setupUi(QWidget *widget)
++    {
++        if (widget->objectName().isEmpty())
++            widget->setObjectName(QString::fromUtf8("widget"));
++        widget->resize(416, 488);
++        gridLayout = new QGridLayout(widget);
++        gridLayout->setContentsMargins(0, 0, 0, 0);
++        gridLayout->setObjectName(QString::fromUtf8("gridLayout"));
++        hboxLayout = new QHBoxLayout();
++        hboxLayout->setObjectName(QString::fromUtf8("hboxLayout"));
++        comboBox = new QComboBox(widget);
++        comboBox->setObjectName(QString::fromUtf8("comboBox"));
++
++        hboxLayout->addWidget(comboBox);
++
++        horizontalSpacer_3 = new QSpacerItem(40, 20, QSizePolicy::Expanding, QSizePolicy::Minimum);
++
++        hboxLayout->addItem(horizontalSpacer_3);
++
++
++        gridLayout->addLayout(hboxLayout, 0, 0, 1, 1);
++
++        groupBox = new QGroupBox(widget);
++        groupBox->setObjectName(QString::fromUtf8("groupBox"));
++        gridLayout1 = new QGridLayout(groupBox);
++        gridLayout1->setObjectName(QString::fromUtf8("gridLayout1"));
++        label = new QLabel(groupBox);
++        label->setObjectName(QString::fromUtf8("label"));
++
++        gridLayout1->addWidget(label, 0, 0, 1, 1);
++
++        comboBox1 = new QComboBox(groupBox);
++        comboBox1->setObjectName(QString::fromUtf8("comboBox1"));
++
++        gridLayout1->addWidget(comboBox1, 0, 0, 1, 1);
++
++        label1 = new QLabel(groupBox);
++        label1->setObjectName(QString::fromUtf8("label1"));
++
++        gridLayout1->addWidget(label1, 1, 0, 1, 1);
++
++        hboxLayout1 = new QHBoxLayout();
++        hboxLayout1->setObjectName(QString::fromUtf8("hboxLayout1"));
++        doubleSpinBox = new QDoubleSpinBox(groupBox);
++        doubleSpinBox->setObjectName(QString::fromUtf8("doubleSpinBox"));
++        doubleSpinBox->setMaximum(9999.99);
++
++        hboxLayout1->addWidget(doubleSpinBox);
++
++        label2 = new QLabel(groupBox);
++        label2->setObjectName(QString::fromUtf8("label2"));
++
++        hboxLayout1->addWidget(label2);
++
++        doubleSpinBox1 = new QDoubleSpinBox(groupBox);
++        doubleSpinBox1->setObjectName(QString::fromUtf8("doubleSpinBox1"));
++        doubleSpinBox1->setMaximum(9999.99);
++
++        hboxLayout1->addWidget(doubleSpinBox1);
++
++
++        gridLayout1->addLayout(hboxLayout1, 1, 0, 1, 1);
++
++        label3 = new QLabel(groupBox);
++        label3->setObjectName(QString::fromUtf8("label3"));
++
++        gridLayout1->addWidget(label3, 2, 0, 1, 1);
++
++        comboBox2 = new QComboBox(groupBox);
++        comboBox2->setObjectName(QString::fromUtf8("comboBox2"));
++
++        gridLayout1->addWidget(comboBox2, 2, 0, 1, 1);
++
++        horizontalSpacer_4 = new QSpacerItem(40, 20, QSizePolicy::Expanding, QSizePolicy::Minimum);
++
++        gridLayout1->addItem(horizontalSpacer_4, 1, 0, 1, 1);
++
++
++        gridLayout->addWidget(groupBox, 1, 0, 1, 1);
++
++        groupBox1 = new QGroupBox(widget);
++        groupBox1->setObjectName(QString::fromUtf8("groupBox1"));
++        vboxLayout = new QVBoxLayout(groupBox1);
++        vboxLayout->setObjectName(QString::fromUtf8("vboxLayout"));
++        radioButton = new QRadioButton(groupBox1);
++        radioButton->setObjectName(QString::fromUtf8("radioButton"));
++        radioButton->setChecked(true);
++
++        vboxLayout->addWidget(radioButton);
++
++        radioButton1 = new QRadioButton(groupBox1);
++        radioButton1->setObjectName(QString::fromUtf8("radioButton1"));
++
++        vboxLayout->addWidget(radioButton1);
++
++        radioButton2 = new QRadioButton(groupBox1);
++        radioButton2->setObjectName(QString::fromUtf8("radioButton2"));
++
++        vboxLayout->addWidget(radioButton2);
++
++        radioButton3 = new QRadioButton(groupBox1);
++        radioButton3->setObjectName(QString::fromUtf8("radioButton3"));
++
++        vboxLayout->addWidget(radioButton3);
++
++        verticalSpacer_5 = new QSpacerItem(0, 0, QSizePolicy::Minimum, QSizePolicy::Expanding);
++
++        vboxLayout->addItem(verticalSpacer_5);
++
++
++        gridLayout->addWidget(groupBox1, 2, 0, 1, 1);
++
++        widget1 = new QWidget(widget);
++        widget1->setObjectName(QString::fromUtf8("widget1"));
++
++        gridLayout->addWidget(widget1, 0, 0, 2, 1);
++
++        groupBox2 = new QGroupBox(widget);
++        groupBox2->setObjectName(QString::fromUtf8("groupBox2"));
++        hboxLayout2 = new QHBoxLayout(groupBox2);
++        hboxLayout2->setObjectName(QString::fromUtf8("hboxLayout2"));
++        gridLayout2 = new QGridLayout();
++        gridLayout2->setObjectName(QString::fromUtf8("gridLayout2"));
++        doubleSpinBox2 = new QDoubleSpinBox(groupBox2);
++        doubleSpinBox2->setObjectName(QString::fromUtf8("doubleSpinBox2"));
++        doubleSpinBox2->setAlignment(Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter);
++        doubleSpinBox2->setMaximum(999.99);
++
++        gridLayout2->addWidget(doubleSpinBox2, 0, 0, 1, 1);
++
++        hboxLayout3 = new QHBoxLayout();
++        hboxLayout3->setObjectName(QString::fromUtf8("hboxLayout3"));
++        horizontalSpacer_7 = new QSpacerItem(0, 20, QSizePolicy::Expanding, QSizePolicy::Minimum);
++
++        hboxLayout3->addItem(horizontalSpacer_7);
++
++        doubleSpinBox3 = new QDoubleSpinBox(groupBox2);
++        doubleSpinBox3->setObjectName(QString::fromUtf8("doubleSpinBox3"));
++        doubleSpinBox3->setAlignment(Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter);
++        doubleSpinBox3->setMaximum(999.99);
++
++        hboxLayout3->addWidget(doubleSpinBox3);
++
++        horizontalSpacer = new QSpacerItem(0, 0, QSizePolicy::MinimumExpanding, QSizePolicy::Minimum);
++
++        hboxLayout3->addItem(horizontalSpacer);
++
++        doubleSpinBox4 = new QDoubleSpinBox(groupBox2);
++        doubleSpinBox4->setObjectName(QString::fromUtf8("doubleSpinBox4"));
++        doubleSpinBox4->setAlignment(Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter);
++        doubleSpinBox4->setMaximum(999.99);
++
++        hboxLayout3->addWidget(doubleSpinBox4);
++
++        horizontalSpacer_8 = new QSpacerItem(0, 20, QSizePolicy::Expanding, QSizePolicy::Minimum);
++
++        hboxLayout3->addItem(horizontalSpacer_8);
++
++
++        gridLayout2->addLayout(hboxLayout3, 1, 0, 1, 1);
++
++        doubleSpinBox5 = new QDoubleSpinBox(groupBox2);
++        doubleSpinBox5->setObjectName(QString::fromUtf8("doubleSpinBox5"));
++        doubleSpinBox5->setAlignment(Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter);
++        doubleSpinBox5->setMaximum(999.99);
++
++        gridLayout2->addWidget(doubleSpinBox5, 2, 0, 1, 1);
++
++        horizontalSpacer_2 = new QSpacerItem(0, 20, QSizePolicy::MinimumExpanding, QSizePolicy::Minimum);
++
++        gridLayout2->addItem(horizontalSpacer_2, 0, 0, 1, 1);
++
++        horizontalSpacer_5 = new QSpacerItem(0, 20, QSizePolicy::MinimumExpanding, QSizePolicy::Minimum);
++
++        gridLayout2->addItem(horizontalSpacer_5, 0, 0, 1, 1);
++
++
++        hboxLayout2->addLayout(gridLayout2);
++
++
++        gridLayout->addWidget(groupBox2, 3, 0, 1, 1);
++
++        verticalSpacer = new QSpacerItem(20, 0, QSizePolicy::Minimum, QSizePolicy::Expanding);
++
++        gridLayout->addItem(verticalSpacer, 4, 0, 1, 1);
++
++#ifndef QT_NO_SHORTCUT
++#endif // QT_NO_SHORTCUT
++
++        unit = comboBox;
++        groupBox_2 = groupBox;
++        pageSizeLabel = label;
++        paperSize = comboBox1;
++        widthLabel = label1;
++        paperWidth = doubleSpinBox;
++        heightLabel = label2;
++        paperHeight = doubleSpinBox1;
++        paperSourceLabel = label3;
++        paperSource = comboBox2;
++        groupBox_3 = groupBox1;
++        portrait = radioButton;
++        landscape = radioButton1;
++        reverseLandscape = radioButton2;
++        reversePortrait = radioButton3;
++        preview = widget1;
++        topMargin = doubleSpinBox2;
++        leftMargin = doubleSpinBox3;
++        rightMargin = doubleSpinBox4;
++        bottomMargin = doubleSpinBox5;
++        retranslateUi(widget);
++
++        QMetaObject::connectSlotsByName(widget);
++    } // setupUi
++
++    void retranslateUi(QWidget *widget)
++    {
++        widget->setWindowTitle(QApplication::translate("QPageSetupWidget", "Form", 0, QApplication::UnicodeUTF8));
++        groupBox->setTitle(QApplication::translate("QPageSetupWidget", "Paper", 0, QApplication::UnicodeUTF8));
++        label->setText(QApplication::translate("QPageSetupWidget", "Page size:", 0, QApplication::UnicodeUTF8));
++        label1->setText(QApplication::translate("QPageSetupWidget", "Width:", 0, QApplication::UnicodeUTF8));
++        label2->setText(QApplication::translate("QPageSetupWidget", "Height:", 0, QApplication::UnicodeUTF8));
++        label3->setText(QApplication::translate("QPageSetupWidget", "Paper source:", 0, QApplication::UnicodeUTF8));
++        groupBox1->setTitle(QApplication::translate("QPageSetupWidget", "Orientation", 0, QApplication::UnicodeUTF8));
++        radioButton->setText(QApplication::translate("QPageSetupWidget", "Portrait", 0, QApplication::UnicodeUTF8));
++        radioButton1->setText(QApplication::translate("QPageSetupWidget", "Landscape", 0, QApplication::UnicodeUTF8));
++        radioButton2->setText(QApplication::translate("QPageSetupWidget", "Reverse landscape", 0, QApplication::UnicodeUTF8));
++        radioButton3->setText(QApplication::translate("QPageSetupWidget", "Reverse portrait", 0, QApplication::UnicodeUTF8));
++        groupBox2->setTitle(QApplication::translate("QPageSetupWidget", "Margins", 0, QApplication::UnicodeUTF8));
++#ifndef QT_NO_TOOLTIP
++        doubleSpinBox2->setToolTip(QApplication::translate("QPageSetupWidget", "top margin", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_TOOLTIP
++#ifndef QT_NO_ACCESSIBILITY
++        doubleSpinBox2->setAccessibleName(QApplication::translate("QPageSetupWidget", "top margin", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++#ifndef QT_NO_TOOLTIP
++        doubleSpinBox3->setToolTip(QApplication::translate("QPageSetupWidget", "left margin", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_TOOLTIP
++#ifndef QT_NO_ACCESSIBILITY
++        doubleSpinBox3->setAccessibleName(QApplication::translate("QPageSetupWidget", "left margin", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++#ifndef QT_NO_TOOLTIP
++        doubleSpinBox4->setToolTip(QApplication::translate("QPageSetupWidget", "right margin", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_TOOLTIP
++#ifndef QT_NO_ACCESSIBILITY
++        doubleSpinBox4->setAccessibleName(QApplication::translate("QPageSetupWidget", "right margin", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++#ifndef QT_NO_TOOLTIP
++        doubleSpinBox5->setToolTip(QApplication::translate("QPageSetupWidget", "bottom margin", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_TOOLTIP
++#ifndef QT_NO_ACCESSIBILITY
++        doubleSpinBox5->setAccessibleName(QApplication::translate("QPageSetupWidget", "bottom margin", 0, QApplication::UnicodeUTF8));
++#endif // QT_NO_ACCESSIBILITY
++    } // retranslateUi
++
++};
++
++namespace Ui {
++    class QPageSetupWidget: public Ui_QPageSetupWidget {};
++} // namespace Ui
++
++QT_END_NAMESPACE
++
++#endif // UI_QPAGESETUPWIDGET_H
+--- /dev/null
++++ b/src/3rdparty/webkit/Source/WebKit/qt/tests/hybridPixmap/.uic/release-shared/ui_widget.h
+@@ -0,0 +121 @@
++/********************************************************************************
++** Form generated from reading UI file 'widget.ui'
++**
++** Created by: Qt User Interface Compiler version 4.8.7
++**
++** WARNING! All changes made in this file will be lost when recompiling UI file!
++********************************************************************************/
++
++#ifndef UI_WIDGET_H
++#define UI_WIDGET_H
++
++#include <QtCore/QVariant>
++#include <QtGui/QAction>
++#include <QtGui/QApplication>
++#include <QtGui/QButtonGroup>
++#include <QtGui/QHBoxLayout>
++#include <QtGui/QHeaderView>
++#include <QtGui/QLabel>
++#include <QtGui/QSpacerItem>
++#include <QtGui/QVBoxLayout>
++#include <QtGui/QWidget>
++#include "widget.h"
++
++QT_BEGIN_NAMESPACE
++
++class Ui_Widget
++{
++public:
++    QVBoxLayout *vboxLayout;
++    WebView *webView;
++    QHBoxLayout *hboxLayout;
++    QLabel *label;
++    QLabel *label1;
++    QLabel *label2;
++    QLabel *label3;
++    QSpacerItem *horizontalSpacer;
++
++    QVBoxLayout *verticalLayout;
++    QHBoxLayout *horizontalLayout;
++    QLabel *lbl1;
++    QLabel *lbl2;
++    QLabel *lbl3;
++    QLabel *lbl4;
++
++    void setupUi(QWidget *widget)
++    {
++        if (widget->objectName().isEmpty())
++            widget->setObjectName(QString::fromUtf8("widget"));
++        widget->resize(600, 400);
++        widget->setWindowTitle(QString::fromUtf8("Widget"));
++        vboxLayout = new QVBoxLayout(widget);
++        vboxLayout->setSpacing(6);
++        vboxLayout->setObjectName(QString::fromUtf8("vboxLayout"));
++        webView = new WebView(widget);
++        webView->setObjectName(QString::fromUtf8("webView"));
++        webView->setUrl(QUrl(QString::fromUtf8("about:blank")));
++
++        vboxLayout->addWidget(webView);
++
++        hboxLayout = new QHBoxLayout();
++        hboxLayout->setSpacing(6);
++        hboxLayout->setObjectName(QString::fromUtf8("hboxLayout"));
++        label = new QLabel(widget);
++        label->setObjectName(QString::fromUtf8("label"));
++        label->setText(QString::fromUtf8(""));
++
++        hboxLayout->addWidget(label);
++
++        label1 = new QLabel(widget);
++        label1->setObjectName(QString::fromUtf8("label1"));
++        label1->setMinimumSize(QSize(120, 30));
++        label1->setMaximumSize(QSize(120, 30));
++        label1->setText(QString::fromUtf8("Image from Qt to HTML"));
++
++        hboxLayout->addWidget(label1);
++
++        label2 = new QLabel(widget);
++        label2->setObjectName(QString::fromUtf8("label2"));
++        label2->setText(QString::fromUtf8("Pixmap from Qt to HTML"));
++
++        hboxLayout->addWidget(label2);
++
++        label3 = new QLabel(widget);
++        label3->setObjectName(QString::fromUtf8("label3"));
++        label3->setText(QString::fromUtf8(""));
++
++        hboxLayout->addWidget(label3);
++
++        horizontalSpacer = new QSpacerItem(40, 20, QSizePolicy::Expanding, QSizePolicy::Minimum);
++
++        hboxLayout->addItem(horizontalSpacer);
++
++
++        vboxLayout->addLayout(hboxLayout);
++
++
++        verticalLayout = vboxLayout;
++        horizontalLayout = hboxLayout;
++        lbl1 = label;
++        lbl2 = label1;
++        lbl3 = label2;
++        lbl4 = label3;
++        retranslateUi(widget);
++
++        QMetaObject::connectSlotsByName(widget);
++    } // setupUi
++
++    void retranslateUi(QWidget *widget)
++    {
++        Q_UNUSED(widget);
++    } // retranslateUi
++
++};
++
++namespace Ui {
++    class Widget: public Ui_Widget {};
++} // namespace Ui
++
++QT_END_NAMESPACE
++
++#endif // UI_WIDGET_H

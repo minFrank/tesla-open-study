@@ -1,0 +1,12 @@
+--- a/libfakeroot.c
++++ b/libfakeroot.c
+@@ -58,6 +58,9 @@
+ 
+ #include "config.h"
+ #include "communicate.h"
++#ifndef _STAT_VER
++# define _STAT_VER 0
++#endif
+ 
+ #ifdef __APPLE__
+ /* The *xattr functions are currently disabled on __APPLE__ since the prototypes

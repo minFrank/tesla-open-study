@@ -1,0 +1,5 @@
+0490cbbab6ff8883e42d9e389cb916b10517809cb9284700a08fbf15bfa6df2b  ./README.md
+67e3f9db33dd122233c5e78d94dfa69f8e400c9212e21fca300a8ccc3d137d9a  ./configs/ap-hw2.config
+9fae61c201b8a645433946ceed8175879ebeec441f6d0e1055a01ca9a32f656a  ./kernel-3.18/0001-tegra-in-tree-paths.patch
+52c860b5e606abdd2d8ebecaaa70bfdb87bf1735a36a5ad00c4cf0a4d57ebfef  ./rootfs/rebuild-rootfs.ps1
+cec24a055b25a13601abf7729eee0ab7f9a17318671e20b19e0821041a90491c  ./rootfs/rebuild-rootfs.sh

@@ -1,0 +1,10 @@
+4ff922c56bfebca84f440214dac9b31624bbfcab3abfe9acfe9304e40b9fcc0a  ./Image
+ffd801f00a8cad6ceb9ceb1b3fca3b7c342c5606e14c61d6b70bc0fe6d5dbe3d  ./README.md
+a88776c172ac982b911d9003160c338cfa92e86e0a6166416b4bb8a4031efe01  ./build.log
+a30ff98c3381ad68beb400b430f8e01c52901a2b30e4ef10a8804409b873c300  ./hw2-user-archive-run.log
+7ae591f68488dabee81507417549a0cd967ced5cf231fabc06c13f74a899256b  ./hw2-user-run.log
+9815b25d65b28a909ca68fdae8b2f764a2cb46ec12a0a084ab29fc38c7d9da96  ./initramfs.cpio.xz
+dba361c8023c72242d28932f3d77e5b75b04bb9a654f7f38425e4eb30bab769c  ./rootfs.squashfs
+774274ce82a2530365bd17f6abd0f8f3f83f1ff93ff2ede9cde1a6b6cffd5830  ./tegra186-tesla-das-hw20-rev-c.dtb
+d835bcf603dba446d944e87c59e8c9f812e7620f32712662d54f4cbd2c61feed  ./tegra186-tesla-das-hw25a.dtb
+cf86e0c7b102bd01185e1b37572aa61c3ee55251e380fa6057afe67c3e622885  ./tegra186-tesla-das-hw25b.dtb

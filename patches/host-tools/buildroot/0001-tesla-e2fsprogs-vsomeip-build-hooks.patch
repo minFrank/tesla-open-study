@@ -1,0 +1,28 @@
+diff --git a/package/e2fsprogs/e2fsprogs.mk b/package/e2fsprogs/e2fsprogs.mk
+index cc23eed..b9215b6 100644
+--- a/package/e2fsprogs/e2fsprogs.mk
++++ b/package/e2fsprogs/e2fsprogs.mk
+@@ -61,6 +61,9 @@ E2FSPROGS_CONF_ENV += ac_cv_path_LDCONFIG=true
+ 
+ HOST_E2FSPROGS_CONF_ENV += ac_cv_path_LDCONFIG=true
+ 
++E2FSPROGS_CONF_ENV += ac_cv_path_mkdir=/bin/mkdir
++HOST_E2FSPROGS_CONF_ENV += ac_cv_path_mkdir=/bin/mkdir
++
+ E2FSPROGS_INSTALL_STAGING_OPTS = \
+ 	DESTDIR=$(STAGING_DIR) \
+ 	install-libs
+diff --git a/package/vsomeip/vsomeip.mk b/package/vsomeip/vsomeip.mk
+index 7b56744..e82952a 100644
+--- a/package/vsomeip/vsomeip.mk
++++ b/package/vsomeip/vsomeip.mk
+@@ -13,4 +13,9 @@ VSOMEIP_LICENSE_FILES = LICENSE LICENSE_boost
+ VSOMEIP_DEPENDENCIES = boost
+ VSOMEIP_CONF_OPTS = -DENABLE_SIGNAL_HANDLING=0 -DCMAKE_CXX_FLAGS="$(TARGET_CXXFLAGS) -Wl,-z,lazy" -DCMAKE_SHARED_LINKER_FLAGS="$(TARGET_LDFLAGS) -z lazy"
+ 
++define VSOMEIP_FIX_CRLF
++	sed -i 's/\r$$//' $(@D)/implementation/endpoints/src/local_client_endpoint_impl.cpp
++endef
++VSOMEIP_POST_EXTRACT_HOOKS += VSOMEIP_FIX_CRLF
++
+ $(eval $(cmake-package))

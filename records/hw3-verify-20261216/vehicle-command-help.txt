@@ -1,0 +1,113 @@
+Usage: ./../vehicle-command-tesla-control [OPTION...] COMMAND [ARG...]
+
+Run ./../vehicle-command-tesla-control help COMMAND for more information. Valid COMMANDs are listed below.
+
+ * Commands sent to a vehicle over the internet require a VIN and a token.
+ * Commands sent to a vehicle over BLE require a VIN.
+ * Account-management commands require a token.
+
+Available OPTIONs:
+  -ble
+    	Force BLE connection even if OAuth environment variables are defined
+  -bt-adapter string
+    	ID of the Bluetooth adapter to use. Defaults to hci0.
+  -command-timeout duration
+    	Set timeout for commands sent to the vehicle. (default 5s)
+  -connect-timeout duration
+    	Set timeout for establishing initial connection. (default 20s)
+  -debug
+    	Enable verbose debugging messages
+  -disable-session-cache
+    	Disable the session info cache.
+  -domain value
+    	Domains to connect to (can be repeated; omit for all)
+  -key-file file
+    	A file containing private key. Defaults to $TESLA_KEY_FILE.
+  -key-name name
+    	System keyring name for private key. Defaults to $TESLA_KEY_NAME.
+  -keyring-debug
+    	Enable keyring debug logging
+  -keyring-file-dir directory
+    	keyring directory for file-backed keyring types (default "~/.tesla_keys")
+  -keyring-type type
+    	Keyring type (file|keyctl|kwallet|pass|secret-service). Defaults to $TESLA_KEYRING_TYPE.
+  -session-cache file
+    	Load session info cache from file. Defaults to $TESLA_CACHE_FILE then ~/.tesla-cache.json.
+  -token-file File
+    	File containing OAuth token. Defaults to $TESLA_TOKEN_FILE.
+  -token-name name
+    	System keyring name for OAuth token. Defaults to $TESLA_TOKEN_NAME.
+  -vin string
+    	Vehicle Identification Number. Defaults to $TESLA_VIN.
+
+Available COMMANDs:
+  add-key                           Add PUBLIC_KEY to vehicle whitelist with ROLE and FORM_FACTOR
+  add-key-request                   Request NFC-card approval for an enrolling PUBLIC_KEY with ROLE and FORM_FACTOR
+  auto-seat-and-climate             Turn on automatic seat heating and HVAC
+  autosecure-modelx                 Close falcon-wing doors and lock vehicle. Model X only.
+  body-controller-state             Fetch limited vehicle state information. Works over BLE when infotainment is asleep.
+  charge-port-close                 Close charge port
+  charge-port-open                  Open charge port
+  charging-schedule                 Schedule charging to MINS minutes after midnight and enable daily scheduling
+  charging-schedule-add             Schedule charge for DAYS START_TIME-END_TIME at LATITUDE LONGITUDE. The END_TIME may be on the following day.
+  charging-schedule-cancel          Cancel scheduled charge start
+  charging-schedule-remove          Removes charging schedule of TYPE [ID]
+  charging-set-amps                 Set charge current to AMPS
+  charging-set-limit                Set charge limit to PERCENT
+  charging-start                    Start charging
+  charging-stop                     Stop charging
+  climate-off                       Turn off climate control
+  climate-on                        Turn on climate control
+  climate-set-temp                  Set temperature (Celsius)
+  drive                             Remote start vehicle
+  erase-guest-data                  Erase Guest Mode user data
+  flash-lights                      Flash lights
+  frunk-open                        Open vehicle frunk. Note that there's no frunk-close command!
+  get                               GET an owner API http ENDPOINT. Hostname will be taken from -config.
+  guest-mode-off                    Disable Guest Mode.
+  guest-mode-on                     Enable Guest Mode. See https://developer.tesla.com/docs/fleet-api/endpoints/vehicle-commands#guest-mode.
+  honk                              Honk horn
+  keep-accessory-power              Set keep accessory power mode to STATE ('on' or 'off')
+  list-keys                         List public keys enrolled on vehicle
+  lock                              Lock vehicle
+  low-power-mode                    Set low power mode to STATE ('on' or 'off')
+  media-next-favorite               Next favorite
+  media-next-track                  Next track
+  media-previous-favorite           Previous favorite
+  media-previous-track              Previous track
+  media-set-volume                  Set volume
+  media-toggle-playback             Toggle between play/pause
+  media-volume-down                 Decrease volume
+  media-volume-up                   Increase volume
+  parental-controls-clear-pin-admin Clear the stored parental controls PIN
+  parental-controls-enable-setting  Enable or disable a parental controls setting. Fails if parental controls are already active.
+  parental-controls-off             Deactivate parental controls
+  parental-controls-on              Activate parental controls. The command will fail if parental controls are already set with a different PIN.
+  parental-controls-set-speed-limit Set parental controls speed limit in MPH. Fails if parental controls are already active.
+  pin-to-drive                      Control PIN to Drive. Once a PIN is set, the vehicle keeps it until cleared and ignores any new PIN provided with 'on'.
+  ping                              Ping vehicle
+  post                              POST to ENDPOINT the contents of FILE. Hostname will be taken from -config.
+  precondition-schedule-add         Schedule precondition for DAYS TIME at LATITUDE LONGITUDE.
+  precondition-schedule-remove      Removes precondition schedule of TYPE [ID]
+  product-info                      Print JSON product info
+  remove-key                        Remove PUBLIC_KEY from vehicle whitelist
+  rename-key                        Change the human-readable name of PUBLIC_KEY to NAME
+  seat-heater                       Set seat heater at SEAT to LEVEL
+  sentry-mode                       Set sentry mode to STATE ('on' or 'off')
+  session-info                      Retrieve session info for PUBLIC_KEY from DOMAIN
+  software-update-cancel            Cancel a pending software update
+  software-update-start             Start software update after DELAY
+  state                             Fetch vehicle state over BLE.
+  steering-wheel-heater             Set steering wheel mode to STATE ('on' or 'off')
+  tonneau-close                     Close Cybertruck tonneau.
+  tonneau-open                      Open Cybertruck tonneau.
+  tonneau-stop                      Stop moving Cybertruck tonneau.
+  trunk-close                       Closes vehicle trunk. Only available on certain vehicle types.
+  trunk-move                        Toggle trunk open/closed. Closing is only available on certain vehicle types.
+  trunk-open                        Open vehicle trunk. Note that trunk-close only works on certain vehicle types.
+  unlock                            Unlock vehicle
+  valet-mode-off                    Disable valet mode
+  valet-mode-on                     Enable valet mode
+  wake                              Wake up vehicle
+  windows-close                     Close all windows
+  windows-vent                      Vent all windows

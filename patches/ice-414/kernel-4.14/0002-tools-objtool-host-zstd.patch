@@ -1,0 +1,20 @@
+--- a/tools/objtool/Makefile
++++ b/tools/objtool/Makefile
+@@ -33,7 +33,7 @@
+ 	    -I$(srctree)/tools/objtool/arch/$(ARCH)/include
+ WARNINGS := $(EXTRA_WARNINGS) -Wno-switch-default -Wno-switch-enum -Wno-packed
+ CFLAGS   := -Wall -Werror $(WARNINGS) -fomit-frame-pointer -O2 -g $(INCLUDES)
+-LDFLAGS  += -lelf $(LIBSUBCMD)
++override LDFLAGS += -lelf -lzstd $(LIBSUBCMD)
+ 
+ # Allow old libelf to be used:
+ elfshdr := $(shell echo '$(pound)include <libelf.h>' | $(CC) $(CFLAGS) -x c -E - | grep elf_getshdr)
+@@ -48,7 +48,7 @@
+ 
+ $(OBJTOOL): $(LIBSUBCMD) $(OBJTOOL_IN)
+ 	@$(CONFIG_SHELL) ./sync-check.sh
+-	$(QUIET_LINK)$(CC) $(OBJTOOL_IN) $(LDFLAGS) -o $@
++	$(QUIET_LINK)$(CC) $(OBJTOOL_IN) -lelf /usr/lib/x86_64-linux-gnu/libzstd.so $(LIBSUBCMD) -o $@
+ 
+ 
+ $(LIBSUBCMD): fixdep FORCE

@@ -1,0 +1,160 @@
+--- a/drivers/gpu/Makefile
++++ b/drivers/gpu/Makefile
+@@ -4,4 +4,4 @@
+ obj-$(CONFIG_TEGRA_HOST1X)	+= host1x/
+ obj-y			+= drm/ vga/
+ obj-$(CONFIG_IMX_IPUV3_CORE)	+= ipu-v3/
+-obj-$(CONFIG_GK20A)	+= $(call tegra-path,nvgpu,drivers/gpu/nvgpu/)
++obj-$(CONFIG_GK20A)	+= nvgpu/
+--- a/drivers/gpu/drm/tegra/Makefile
++++ b/drivers/gpu/drm/tegra/Makefile
+@@ -3,7 +3,7 @@
+ ccflags-y += -I../t18x/drivers/gpu/drm/tegra
+ 
+ ifeq ($(CONFIG_ARCH_TEGRA_18x_SOC),y)
+-obj-$(CONFIG_TEGRA_HOST1X) += $(call tegra-path,t18x/,drivers/gpu/drm/tegra/)
++obj-$(CONFIG_TEGRA_HOST1X) += ../../../../drivers/gpu/drm/tegra/
+ endif
+ 
+ tegra-drm-y := \
+--- a/drivers/gpu/host1x/Makefile
++++ b/drivers/gpu/host1x/Makefile
+@@ -1,7 +1,7 @@
+ ccflags-y += -I../t18x/drivers/gpu/host1x
+ 
+ ifeq ($(CONFIG_ARCH_TEGRA_18x_SOC),y)
+-obj-$(CONFIG_TEGRA_HOST1X) += $(call tegra-path,t18x/,drivers/gpu/host1x/)
++obj-$(CONFIG_TEGRA_HOST1X) += ../../../drivers/gpu/host1x/
+ endif
+ 
+ host1x-y = \
+--- a/drivers/gpu/nvgpu/Makefile.nvgpu
++++ b/drivers/gpu/nvgpu/Makefile.nvgpu
+@@ -127,11 +127,8 @@
+ 	gk20a/css_gr_gk20a.o
+ 
+ ifeq ($(CONFIG_ARCH_TEGRA_18x_SOC),y)
+-ifneq ($(wildcard $(srctree)/../nvgpu-t18x/drivers/gpu/nvgpu/Makefile),)
+-include $(srctree)/../nvgpu-t18x/drivers/gpu/nvgpu/Makefile
+-endif
+-ifneq ($(wildcard $(srctree)/../nvgpu-t18x/drivers/gpu/nvgpu/Makefile.nvgpu-t18x),)
+-include $(srctree)/../nvgpu-t18x/drivers/gpu/nvgpu/Makefile.nvgpu-t18x
++ifneq ($(wildcard Makefile.nvgpu-t18x),)
++include Makefile.nvgpu-t18x
+ endif
+ endif
+ 
+--- a/drivers/gpu/nvgpu/Makefile.nvgpu-t18x
++++ b/drivers/gpu/nvgpu/Makefile.nvgpu-t18x
+@@ -1,4 +1,4 @@
+-nvgpu-t18x := $(call tegra-path,nvgpu-t18x,drivers/gpu/nvgpu)
++nvgpu-t18x :=
+ 
+ nvgpu-y += \
+ 	$(nvgpu-t18x)/gp10b/gr_gp10b.o  \
+--- a/drivers/media/platform/tegra/vi/Makefile
++++ b/drivers/media/platform/tegra/vi/Makefile
+@@ -21,7 +21,7 @@
+ 
+ ifeq ($(CONFIG_ARCH_TEGRA_18x_SOC),y)
+ obj-$(CONFIG_VIDEO_TEGRA_VI) += \
+-       $(call tegra-path,t18x,drivers/video/tegra/host/vi/vi_notify.o) \
+-       $(call tegra-path,t18x,drivers/video/tegra/host/vi/host_vi_notify.o) \
+-       $(call tegra-path,t18x,drivers/video/tegra/host/vi/vi4.o)
++       ../../../../../drivers/video/tegra/host/vi/vi_notify.o \
++       ../../../../../drivers/video/tegra/host/vi/host_vi_notify.o \
++       ../../../../../drivers/video/tegra/host/vi/vi4.o
+ endif
+--- a/drivers/video/tegra/Makefile
++++ b/drivers/video/tegra/Makefile
+@@ -13,14 +13,14 @@
+ ccflags          += -Iarch/arm/mach-tegra/include
+ endif
+ 
+-obj-$(CONFIG_TEGRA_NVMAP)  += $(call tegra-path,nvmap/,drivers/video/tegra/nvmap/)
++obj-$(CONFIG_TEGRA_NVMAP)  += ../../../drivers/video/tegra/nvmap/
+ ifneq ($(wildcard $(srctree)/../nvhost/),)
+-obj-$(CONFIG_TEGRA_GRHOST) += $(call tegra-path,nvhost/,drivers/video/tegra/host/)
++obj-$(CONFIG_TEGRA_GRHOST) += ../../../drivers/video/tegra/host/
+ endif
+ ifneq ($(wildcard $(srctree)/../display/),)
+-obj-$(CONFIG_TEGRA_DC)     += $(call tegra-path,display,drivers/video/tegra/dc/)
++obj-$(CONFIG_TEGRA_DC)     += ../../../drivers/video/tegra/dc/
+ endif
+-obj-$(CONFIG_FB_TEGRA)     += $(call tegra-path,display,drivers/video/tegra/fb.o)
++obj-$(CONFIG_FB_TEGRA)     += ../../../drivers/video/tegra/fb.o
+ obj-$(CONFIG_ADF_TEGRA)    += tegra_adf.o
+ obj-$(CONFIG_TEGRA_CAMERA_PLATFORM) += camera/
+ obj-$(CONFIG_TEGRA_GR_VIRTUALIZATION) += virt/
+--- a/drivers/video/tegra/host/Makefile.nvhost
++++ b/drivers/video/tegra/host/Makefile.nvhost
+@@ -32,13 +32,13 @@
+ 
+ ifeq ($(CONFIG_ARCH_TEGRA_18x_SOC),y)
+ ifneq ($(wildcard $(srctree)/../nvhost-t18x/drivers/video/tegra/host/Makefile.nvhost-t18x),)
+-obj-$(CONFIG_TEGRA_GRHOST) += $(call tegra-path,nvhost-t18x/,drivers/video/tegra/host/)
++obj-$(CONFIG_TEGRA_GRHOST) += ../../../../drivers/video/tegra/host/
+ endif
+ endif
+ 
+ ifeq ($(CONFIG_ARCH_TEGRA_19x_SOC),y)
+ ifneq ($(wildcard $(srctree)/../nvhost-t19x/drivers/video/tegra/host/Makefile),)
+-obj-$(CONFIG_TEGRA_GRHOST) += $(call tegra-path,nvhost-t19x/,drivers/video/tegra/host/)
++obj-$(CONFIG_TEGRA_GRHOST) += ../../../../drivers/video/tegra/host/
+ endif
+ endif
+ 
+--- a/drivers/video/tegra/nvmap/Makefile
++++ b/drivers/video/tegra/nvmap/Makefile
+@@ -24,12 +24,12 @@
+ 
+ ifeq ($(CONFIG_ARCH_TEGRA_18x_SOC),y)
+ ifneq ($(wildcard $(srctree)/../nvmap-t18x/drivers/video/tegra/nvmap/Makefile),)
+-obj-y += $(call tegra-path,nvmap-t18x/,drivers/video/tegra/nvmap/)
++obj-y += ../../../../drivers/video/tegra/nvmap/
+ endif
+ endif
+ 
+ ifeq ($(CONFIG_ARCH_TEGRA_19x_SOC),y)
+ ifneq ($(wildcard $(srctree)/../nvmap-t19x/drivers/video/tegra/nvmap/Makefile),)
+-obj-y += $(call tegra-path,nvmap-t19x/,drivers/video/tegra/nvmap/)
++obj-y += ../../../../drivers/video/tegra/nvmap/
+ endif
+ endif
+--- a/scripts/Kbuild.include
++++ b/scripts/Kbuild.include
+@@ -303,10 +303,11 @@
+ _TEGRA_REL_PATH = $(subst $(the-space),/,$(patsubst %,..,$(subst /, ,$(_TEGRA_ROOT_PATH))))
+ # _KERNEL_LAST is the last directory name in $(srctree)
+ _KERNEL_LAST = $(lastword $(subst /, ,$(realpath $(srctree))))
+-# obj-y += $(call tegra-path,nv-hidden-repo,drivers/foo/bar.o)
++# obj-y += ../drivers/foo/bar.o
+ # will evaluate to either:
+ # obj-y += ../../../nv-hidden-repo/drivers/foo/bar.o
+ # or:
+ # obj-y += bar.o
+ tegra-base-kernel-path = $(call _TEGRA_REL_PATH)/$(call _KERNEL_LAST)
+-tegra-path = $(if  $(wildcard $(srctree)/../$(1)),$(call _TEGRA_REL_PATH)/$(1)/$(2),$(call tegra-base-kernel-path)/$(2))
++_TEGRA_UP = $(subst $(the-space),/,$(patsubst %,..,$(subst /,$(the-space),$(patsubst %/,%,$(obj)))))
++tegra-path = $(if  $(wildcard $(srctree)/../$(1)),$(call _TEGRA_REL_PATH)/$(1)/$(2),$(call _TEGRA_UP)/$(2))
+--- a/sound/soc/tegra-alt/Makefile.t18x
++++ b/sound/soc/tegra-alt/Makefile.t18x
+@@ -4,15 +4,15 @@
+ EXTRA_CFLAGS += -I$(srctree)/../t18x
+ 
+ snd-soc-tegra186-alt-xbar-objs := tegra186_xbar_alt.o \
+-				  $(call tegra-base-kernel-path)/sound/soc/tegra-alt/tegra210_xbar_alt.o
++				  ../../../sound/soc/tegra-alt/tegra210_xbar_alt.o
+ snd-soc-tegra186-alt-asrc-objs := tegra186_asrc_alt.o
+ snd-soc-tegra186-alt-arad-objs := tegra186_arad_alt.o
+ snd-soc-tegra186-alt-afc-objs := tegra186_afc_alt.o \
+-				 $(call tegra-base-kernel-path)/sound/soc/tegra-alt/tegra210_afc_alt.o
++				 ../../../sound/soc/tegra-alt/tegra210_afc_alt.o
+ snd-soc-tegra186-alt-fpga-clock-objs := ahub_unit_fpga_clock_t18x.o
+ snd-soc-tegra186-alt-dspk-objs := tegra186_dspk_alt.o
+ snd-soc-tegra-asoc-machine-alt-t18x-objs := tegra_asoc_machine_alt_t18x.o \
+-				 $(call tegra-base-kernel-path)/sound/soc/tegra-alt/tegra_asoc_machine_alt.o
++				 ../../../sound/soc/tegra-alt/tegra_asoc_machine_alt.o
+ 
+ obj-$(CONFIG_SND_SOC_TEGRA186_XBAR_ALT) += snd-soc-tegra186-alt-xbar.o
+ obj-$(CONFIG_SND_SOC_TEGRA186_ARAD_ALT) += snd-soc-tegra186-alt-arad.o

@@ -1,0 +1,7 @@
+# Local build trees and large generated outputs (not part of this curated repo)
+src/
+linux-tree/
+out/
+*.o
+*.ko
+*.tar.gz

@@ -1,0 +1,11 @@
+--- a/include/GLES2/gl2ext.h
++++ b/include/GLES2/gl2ext.h
+@@ -2944,7 +2944,7 @@
+ 
+ #ifndef GL_NV_path_rendering
+ #define GL_NV_path_rendering 1
+-typedef double GLdouble;
++/* typedef double GLdouble; removed: conflict with Qt4 qgl.h GLdouble (GLES2) */
+ #define GL_PATH_FORMAT_SVG_NV             0x9070
+ #define GL_PATH_FORMAT_PS_NV              0x9071
+ #define GL_STANDARD_FONT_NAME_NV          0x9072

@@ -1,0 +1,818 @@
+--- a/src/gui/dialogs/qfiledialog.cpp
++++ b/src/gui/dialogs/qfiledialog.cpp
+@@ -428,7 +428,7 @@
+     stream << d->qFileDialogUi->sidebar->urls();
+     stream << history();
+     stream << *lastVisitedDir();
+-    stream << d->qFileDialogUi->treeView->header()->saveState();
++    stream << d->qFileDialogUi->fileDialogTreeView->header()->saveState();
+     stream << qint32(viewMode());
+     return data;
+ }
+@@ -484,7 +484,7 @@
+         history.pop_front();
+     setHistory(history);
+     setDirectory(lastVisitedDir()->isEmpty() ? currentDirectory : *lastVisitedDir());
+-    QHeaderView *headerView = d->qFileDialogUi->treeView->header();
++    QHeaderView *headerView = d->qFileDialogUi->fileDialogTreeView->header();
+     if (!headerView->restoreState(headerData))
+         return false;
+ 
+@@ -575,7 +575,7 @@
+     if (defaultFileTypes)
+         q->setNameFilter(QFileDialog::tr("All Files (*)"));
+ 
+-    QList<QAction*> actions = qFileDialogUi->treeView->header()->actions();
++    QList<QAction*> actions = qFileDialogUi->fileDialogTreeView->header()->actions();
+     QAbstractItemModel *abstractModel = model;
+ #ifndef QT_NO_PROXYMODEL
+     if (proxyModel)
+@@ -681,7 +681,7 @@
+     if (changed & ReadOnly) {
+         bool ro = (options & ReadOnly);
+         d->model->setReadOnly(ro);
+-        d->qFileDialogUi->newFolderButton->setEnabled(!ro);
++        d->qFileDialogUi->toolButton3->setEnabled(!ro);
+         d->renameAction->setEnabled(!ro);
+         d->deleteAction->setEnabled(!ro);
+     }
+@@ -761,7 +761,7 @@
+     }
+ 
+     if (!d->nativeDialogInUse)
+-        d->qFileDialogUi->fileNameEdit->setFocus();
++        d->qFileDialogUi->fileDialogLineEdit->setFocus();
+ 
+     QDialog::setVisible(visible);
+ }
+@@ -809,7 +809,7 @@
+     if (d->rootPath() == newDirectory)
+         return;
+     QModelIndex root = d->model->setRootPath(newDirectory);
+-    d->qFileDialogUi->newFolderButton->setEnabled(d->model->flags(root) & Qt::ItemIsDropEnabled);
++    d->qFileDialogUi->toolButton3->setEnabled(d->model->flags(root) & Qt::ItemIsDropEnabled);
+     if (root != d->rootIndex()) {
+ #ifndef QT_NO_FSCOMPLETER
+     if (directory.endsWith(QLatin1Char('/')))
+@@ -819,7 +819,7 @@
+ #endif
+         d->setRootIndex(root);
+     }
+-    d->qFileDialogUi->listView->selectionModel()->clear();
++    d->qFileDialogUi->fileDialogListView->selectionModel()->clear();
+ }
+ 
+ /*!
+@@ -875,7 +875,7 @@
+     } else {
+         file = index.data().toString();
+     }
+-    d->qFileDialogUi->listView->selectionModel()->clear();
++    d->qFileDialogUi->fileDialogListView->selectionModel()->clear();
+     if (!isVisible() || !d->lineEdit()->hasFocus())
+         d->lineEdit()->setText(file);
+ }
+@@ -1007,7 +1007,7 @@
+     if (d->nativeDialogInUse)
+         return d->addDefaultSuffixToFiles(d->selectedFiles_sys());
+ 
+-    QModelIndexList indexes = d->qFileDialogUi->listView->selectionModel()->selectedRows();
++    QModelIndexList indexes = d->qFileDialogUi->fileDialogListView->selectionModel()->selectedRows();
+     QStringList files;
+     for (int i = 0; i < indexes.count(); ++i)
+         files.append(indexes.at(i).data(QFileSystemModel::FilePathRole).toString());
+@@ -1135,14 +1135,14 @@
+         return;
+     }
+ 
+-    d->qFileDialogUi->fileTypeCombo->clear();
++    d->qFileDialogUi->comboBox->clear();
+     if (cleanedFilters.isEmpty())
+         return;
+ 
+     if (testOption(HideNameFilterDetails))
+-        d->qFileDialogUi->fileTypeCombo->addItems(qt_strip_filters(cleanedFilters));
++        d->qFileDialogUi->comboBox->addItems(qt_strip_filters(cleanedFilters));
+     else
+-        d->qFileDialogUi->fileTypeCombo->addItems(cleanedFilters);
++        d->qFileDialogUi->comboBox->addItems(cleanedFilters);
+ 
+     d->_q_useNameFilter(0);
+ }
+@@ -1198,13 +1198,13 @@
+     if (testOption(HideNameFilterDetails)) {
+         const QStringList filters = qt_strip_filters(qt_make_filter_list(filter));
+         if (!filters.isEmpty())
+-            i = d->qFileDialogUi->fileTypeCombo->findText(filters.first());
++            i = d->qFileDialogUi->comboBox->findText(filters.first());
+     } else {
+-        i = d->qFileDialogUi->fileTypeCombo->findText(filter);
++        i = d->qFileDialogUi->comboBox->findText(filter);
+     }
+     if (i >= 0) {
+-        d->qFileDialogUi->fileTypeCombo->setCurrentIndex(i);
+-        d->_q_useNameFilter(d->qFileDialogUi->fileTypeCombo->currentIndex());
++        d->qFileDialogUi->comboBox->setCurrentIndex(i);
++        d->_q_useNameFilter(d->qFileDialogUi->comboBox->currentIndex());
+     }
+ }
+ 
+@@ -1232,7 +1232,7 @@
+     if (d->nativeDialogInUse)
+         return d->selectedNameFilter_sys();
+ 
+-    return d->qFileDialogUi->fileTypeCombo->currentText();
++    return d->qFileDialogUi->comboBox->currentText();
+ }
+ 
+ /*!
+@@ -1300,7 +1300,7 @@
+ QFileDialog::ViewMode QFileDialog::viewMode() const
+ {
+     Q_D(const QFileDialog);
+-    return (d->qFileDialogUi->stackedWidget->currentWidget() == d->qFileDialogUi->listView->parent() ? QFileDialog::List : QFileDialog::Detail);
++    return (d->qFileDialogUi->stackedWidget->currentWidget() == d->qFileDialogUi->fileDialogListView->parent() ? QFileDialog::List : QFileDialog::Detail);
+ }
+ 
+ /*!
+@@ -1333,16 +1333,16 @@
+         selectionMode = QAbstractItemView::ExtendedSelection;
+     else
+         selectionMode = QAbstractItemView::SingleSelection;
+-    d->qFileDialogUi->listView->setSelectionMode(selectionMode);
+-    d->qFileDialogUi->treeView->setSelectionMode(selectionMode);
++    d->qFileDialogUi->fileDialogListView->setSelectionMode(selectionMode);
++    d->qFileDialogUi->fileDialogTreeView->setSelectionMode(selectionMode);
+     // set filter
+     d->model->setFilter(d->filterForMode(filter()));
+     // setup file type for directory
+     QString buttonText = (d->acceptMode == AcceptOpen ? tr("&Open") : tr("&Save"));
+     if (mode == DirectoryOnly || mode == Directory) {
+-        d->qFileDialogUi->fileTypeCombo->clear();
+-        d->qFileDialogUi->fileTypeCombo->addItem(tr("Directories"));
+-        d->qFileDialogUi->fileTypeCombo->setEnabled(false);
++        d->qFileDialogUi->comboBox->clear();
++        d->qFileDialogUi->comboBox->addItem(tr("Directories"));
++        d->qFileDialogUi->comboBox->setEnabled(false);
+ 
+         if (!d->fileNameLabelExplicitlySat){
+             setLabelText(FileName, tr("Directory:"));
+@@ -1361,7 +1361,7 @@
+         return;
+     }
+ 
+-    d->qFileDialogUi->fileTypeCombo->setEnabled(!testOption(ShowDirsOnly));
++    d->qFileDialogUi->comboBox->setEnabled(!testOption(ShowDirsOnly));
+     d->_q_updateOkButton();
+ }
+ 
+@@ -1387,15 +1387,15 @@
+     d->acceptMode = mode;
+     bool directoryMode = (d->fileMode == Directory || d->fileMode == DirectoryOnly);
+     QDialogButtonBox::StandardButton button = (mode == AcceptOpen ? QDialogButtonBox::Open : QDialogButtonBox::Save);
+-    d->qFileDialogUi->buttonBox->setStandardButtons(button | QDialogButtonBox::Cancel);
+-    d->qFileDialogUi->buttonBox->button(button)->setEnabled(false);
++    d->qFileDialogUi->dialogButtonBox->setStandardButtons(button | QDialogButtonBox::Cancel);
++    d->qFileDialogUi->dialogButtonBox->button(button)->setEnabled(false);
+     d->_q_updateOkButton();
+     if (mode == AcceptOpen && directoryMode)
+         setLabelText(Accept, tr("&Choose"));
+     else
+         setLabelText(Accept, (mode == AcceptOpen ? tr("&Open") : tr("&Save")));
+     if (mode == AcceptSave) {
+-        d->qFileDialogUi->lookInCombo->setEditable(false);
++        d->qFileDialogUi->fileDialogComboBox->setEditable(false);
+     }
+     d->retranslateWindowTitle();
+ #if defined(Q_WS_MAC)
+@@ -1409,19 +1409,19 @@
+     views
+ */
+ QModelIndex QFileDialogPrivate::rootIndex() const {
+-    return mapToSource(qFileDialogUi->listView->rootIndex());
++    return mapToSource(qFileDialogUi->fileDialogListView->rootIndex());
+ }
+ 
+ QAbstractItemView *QFileDialogPrivate::currentView() const {
+     if (!qFileDialogUi->stackedWidget)
+         return 0;
+-    if (qFileDialogUi->stackedWidget->currentWidget() == qFileDialogUi->listView->parent())
+-        return qFileDialogUi->listView;
+-    return qFileDialogUi->treeView;
++    if (qFileDialogUi->stackedWidget->currentWidget() == qFileDialogUi->fileDialogListView->parent())
++        return qFileDialogUi->fileDialogListView;
++    return qFileDialogUi->fileDialogTreeView;
+ }
+ 
+ QLineEdit *QFileDialogPrivate::lineEdit() const {
+-    return (QLineEdit*)qFileDialogUi->fileNameEdit;
++    return (QLineEdit*)qFileDialogUi->fileDialogLineEdit;
+ }
+ 
+ /*
+@@ -1430,8 +1430,8 @@
+ void QFileDialogPrivate::setRootIndex(const QModelIndex &index) const {
+     Q_ASSERT(index.isValid() ? index.model() == model : true);
+     QModelIndex idx = mapFromSource(index);
+-    qFileDialogUi->treeView->setRootIndex(idx);
+-    qFileDialogUi->listView->setRootIndex(idx);
++    qFileDialogUi->fileDialogTreeView->setRootIndex(idx);
++    qFileDialogUi->fileDialogListView->setRootIndex(idx);
+ }
+ /*
+     Select a file system model index
+@@ -1441,8 +1441,8 @@
+     Q_ASSERT(index.isValid() ? index.model() == model : true);
+ 
+     QModelIndex idx = mapFromSource(index);
+-    if (idx.isValid() && !qFileDialogUi->listView->selectionModel()->isSelected(idx))
+-        qFileDialogUi->listView->selectionModel()->select(idx,
++    if (idx.isValid() && !qFileDialogUi->fileDialogListView->selectionModel()->isSelected(idx))
++        qFileDialogUi->fileDialogListView->selectionModel()->select(idx,
+             QItemSelectionModel::Select | QItemSelectionModel::Rows);
+     return idx;
+ }
+@@ -1541,7 +1541,7 @@
+ void QFileDialog::setHistory(const QStringList &paths)
+ {
+     Q_D(QFileDialog);
+-    d->qFileDialogUi->lookInCombo->setHistory(paths);
++    d->qFileDialogUi->fileDialogComboBox->setHistory(paths);
+ }
+ 
+ void QFileDialogComboBox::setHistory(const QStringList &paths)
+@@ -1563,7 +1563,7 @@
+ QStringList QFileDialog::history() const
+ {
+     Q_D(const QFileDialog);
+-    QStringList currentHistory = d->qFileDialogUi->lookInCombo->history();
++    QStringList currentHistory = d->qFileDialogUi->fileDialogComboBox->history();
+     //On windows the popup display the "C:\", convert to nativeSeparators
+     QString newHistory = QDir::toNativeSeparators(d->rootIndex().data(QFileSystemModel::FilePathRole).toString());
+     if (!currentHistory.contains(newHistory))
+@@ -1589,8 +1589,8 @@
+ void QFileDialog::setItemDelegate(QAbstractItemDelegate *delegate)
+ {
+     Q_D(QFileDialog);
+-    d->qFileDialogUi->listView->setItemDelegate(delegate);
+-    d->qFileDialogUi->treeView->setItemDelegate(delegate);
++    d->qFileDialogUi->fileDialogListView->setItemDelegate(delegate);
++    d->qFileDialogUi->fileDialogTreeView->setItemDelegate(delegate);
+ }
+ 
+ /*!
+@@ -1599,7 +1599,7 @@
+ QAbstractItemDelegate *QFileDialog::itemDelegate() const
+ {
+     Q_D(const QFileDialog);
+-    return d->qFileDialogUi->listView->itemDelegate();
++    return d->qFileDialogUi->fileDialogListView->itemDelegate();
+ }
+ 
+ /*!
+@@ -1631,26 +1631,26 @@
+     QPushButton *button;
+     switch (label) {
+     case LookIn:
+-        d->qFileDialogUi->lookInLabel->setText(text);
++        d->qFileDialogUi->label->setText(text);
+         break;
+     case FileName:
+-        d->qFileDialogUi->fileNameLabel->setText(text);
++        d->qFileDialogUi->label1->setText(text);
+         d->fileNameLabelExplicitlySat = true;
+         break;
+     case FileType:
+-        d->qFileDialogUi->fileTypeLabel->setText(text);
++        d->qFileDialogUi->label2->setText(text);
+         break;
+     case Accept:
+         d->acceptLabel = text;
+         if (acceptMode() == AcceptOpen)
+-            button = d->qFileDialogUi->buttonBox->button(QDialogButtonBox::Open);
++            button = d->qFileDialogUi->dialogButtonBox->button(QDialogButtonBox::Open);
+         else
+-            button = d->qFileDialogUi->buttonBox->button(QDialogButtonBox::Save);
++            button = d->qFileDialogUi->dialogButtonBox->button(QDialogButtonBox::Save);
+         if (button)
+             button->setText(text);
+         break;
+     case Reject:
+-        button = d->qFileDialogUi->buttonBox->button(QDialogButtonBox::Cancel);
++        button = d->qFileDialogUi->dialogButtonBox->button(QDialogButtonBox::Cancel);
+         if (button)
+             button->setText(text);
+         break;
+@@ -1666,20 +1666,20 @@
+     Q_D(const QFileDialog);
+     switch (label) {
+     case LookIn:
+-        return d->qFileDialogUi->lookInLabel->text();
++        return d->qFileDialogUi->label->text();
+     case FileName:
+-        return d->qFileDialogUi->fileNameLabel->text();
++        return d->qFileDialogUi->label1->text();
+     case FileType:
+-        return d->qFileDialogUi->fileTypeLabel->text();
++        return d->qFileDialogUi->label2->text();
+     case Accept:
+         if (acceptMode() == AcceptOpen)
+-            button = d->qFileDialogUi->buttonBox->button(QDialogButtonBox::Open);
++            button = d->qFileDialogUi->dialogButtonBox->button(QDialogButtonBox::Open);
+         else
+-            button = d->qFileDialogUi->buttonBox->button(QDialogButtonBox::Save);
++            button = d->qFileDialogUi->dialogButtonBox->button(QDialogButtonBox::Save);
+         if (button)
+             return button->text();
+     case Reject:
+-        button = d->qFileDialogUi->buttonBox->button(QDialogButtonBox::Cancel);
++        button = d->qFileDialogUi->dialogButtonBox->button(QDialogButtonBox::Cancel);
+         if (button)
+             return button->text();
+     }
+@@ -2165,9 +2165,9 @@
+     // special case for ".."
+     if (lineEditText == QLatin1String("..")) {
+         d->_q_navigateToParent();
+-        bool block = d->qFileDialogUi->fileNameEdit->blockSignals(true);
++        bool block = d->qFileDialogUi->fileDialogLineEdit->blockSignals(true);
+         d->lineEdit()->selectAll();
+-        d->qFileDialogUi->fileNameEdit->blockSignals(block);
++        d->qFileDialogUi->fileDialogLineEdit->blockSignals(block);
+         return;
+     }
+ 
+@@ -2281,9 +2281,9 @@
+ #endif
+ 
+ #if defined(Q_EMBEDDED_SMALLSCREEN)
+-    qFileDialogUi->lookInLabel->setVisible(false);
+-    qFileDialogUi->fileNameLabel->setVisible(false);
+-    qFileDialogUi->fileTypeLabel->setVisible(false);
++    qFileDialogUi->label->setVisible(false);
++    qFileDialogUi->label1->setVisible(false);
++    qFileDialogUi->label2->setVisible(false);
+     qFileDialogUi->sidebar->hide();
+ #endif
+     // Default case
+@@ -2330,56 +2330,56 @@
+     QFileDialog::connect(qFileDialogUi->sidebar, SIGNAL(goToUrl(QUrl)),
+                          q, SLOT(_q_goToUrl(QUrl)));
+ 
+-    QObject::connect(qFileDialogUi->buttonBox, SIGNAL(accepted()), q, SLOT(accept()));
+-    QObject::connect(qFileDialogUi->buttonBox, SIGNAL(rejected()), q, SLOT(reject()));
++    QObject::connect(qFileDialogUi->dialogButtonBox, SIGNAL(accepted()), q, SLOT(accept()));
++    QObject::connect(qFileDialogUi->dialogButtonBox, SIGNAL(rejected()), q, SLOT(reject()));
+ 
+ 
+-    qFileDialogUi->lookInCombo->init(this);
+-    QObject::connect(qFileDialogUi->lookInCombo, SIGNAL(activated(QString)), q, SLOT(_q_goToDirectory(QString)));
++    qFileDialogUi->fileDialogComboBox->init(this);
++    QObject::connect(qFileDialogUi->fileDialogComboBox, SIGNAL(activated(QString)), q, SLOT(_q_goToDirectory(QString)));
+ 
+-    qFileDialogUi->lookInCombo->setInsertPolicy(QComboBox::NoInsert);
+-    qFileDialogUi->lookInCombo->setDuplicatesEnabled(false);
++    qFileDialogUi->fileDialogComboBox->setInsertPolicy(QComboBox::NoInsert);
++    qFileDialogUi->fileDialogComboBox->setDuplicatesEnabled(false);
+ 
+     // filename
+-    qFileDialogUi->fileNameEdit->init(this);
++    qFileDialogUi->fileDialogLineEdit->init(this);
+ #ifndef QT_NO_SHORTCUT
+-    qFileDialogUi->fileNameLabel->setBuddy(qFileDialogUi->fileNameEdit);
++    qFileDialogUi->label1->setBuddy(qFileDialogUi->fileDialogLineEdit);
+ #endif
+ #ifndef QT_NO_FSCOMPLETER
+     completer = new QFSCompleter(model, q);
+-    qFileDialogUi->fileNameEdit->setCompleter(completer);
++    qFileDialogUi->fileDialogLineEdit->setCompleter(completer);
+ #endif // QT_NO_FSCOMPLETER
+-    QObject::connect(qFileDialogUi->fileNameEdit, SIGNAL(textChanged(QString)),
++    QObject::connect(qFileDialogUi->fileDialogLineEdit, SIGNAL(textChanged(QString)),
+             q, SLOT(_q_autoCompleteFileName(QString)));
+-    QObject::connect(qFileDialogUi->fileNameEdit, SIGNAL(textChanged(QString)),
++    QObject::connect(qFileDialogUi->fileDialogLineEdit, SIGNAL(textChanged(QString)),
+                      q, SLOT(_q_updateOkButton()));
+ 
+-    QObject::connect(qFileDialogUi->fileNameEdit, SIGNAL(returnPressed()), q, SLOT(accept()));
++    QObject::connect(qFileDialogUi->fileDialogLineEdit, SIGNAL(returnPressed()), q, SLOT(accept()));
+ 
+     // filetype
+-    qFileDialogUi->fileTypeCombo->setDuplicatesEnabled(false);
+-    qFileDialogUi->fileTypeCombo->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLength);
+-    qFileDialogUi->fileTypeCombo->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+-    QObject::connect(qFileDialogUi->fileTypeCombo, SIGNAL(activated(int)),
++    qFileDialogUi->comboBox->setDuplicatesEnabled(false);
++    qFileDialogUi->comboBox->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLength);
++    qFileDialogUi->comboBox->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
++    QObject::connect(qFileDialogUi->comboBox, SIGNAL(activated(int)),
+                      q, SLOT(_q_useNameFilter(int)));
+-    QObject::connect(qFileDialogUi->fileTypeCombo, SIGNAL(activated(QString)),
++    QObject::connect(qFileDialogUi->comboBox, SIGNAL(activated(QString)),
+                      q, SIGNAL(filterSelected(QString)));
+ 
+-    qFileDialogUi->listView->init(this);
+-    qFileDialogUi->listView->setModel(model);
+-    QObject::connect(qFileDialogUi->listView, SIGNAL(activated(QModelIndex)),
++    qFileDialogUi->fileDialogListView->init(this);
++    qFileDialogUi->fileDialogListView->setModel(model);
++    QObject::connect(qFileDialogUi->fileDialogListView, SIGNAL(activated(QModelIndex)),
+                      q, SLOT(_q_enterDirectory(QModelIndex)));
+-    QObject::connect(qFileDialogUi->listView, SIGNAL(customContextMenuRequested(QPoint)),
++    QObject::connect(qFileDialogUi->fileDialogListView, SIGNAL(customContextMenuRequested(QPoint)),
+                     q, SLOT(_q_showContextMenu(QPoint)));
+ #ifndef QT_NO_SHORTCUT
+-    QShortcut *shortcut = new QShortcut(qFileDialogUi->listView);
++    QShortcut *shortcut = new QShortcut(qFileDialogUi->fileDialogListView);
+     shortcut->setKey(QKeySequence(QLatin1String("Delete")));
+     QObject::connect(shortcut, SIGNAL(activated()), q, SLOT(_q_deleteCurrent()));
+ #endif
+ 
+-    qFileDialogUi->treeView->init(this);
+-    qFileDialogUi->treeView->setModel(model);
+-    QHeaderView *treeHeader = qFileDialogUi->treeView->header();
++    qFileDialogUi->fileDialogTreeView->init(this);
++    qFileDialogUi->fileDialogTreeView->setModel(model);
++    QHeaderView *treeHeader = qFileDialogUi->fileDialogTreeView->header();
+     QFontMetrics fm(q->font());
+     treeHeader->resizeSection(0, fm.width(QLatin1String("wwwwwwwwwwwwwwwwwwwwwwwwww")));
+     treeHeader->resizeSection(1, fm.width(QLatin1String("128.88 GB")));
+@@ -2404,21 +2404,21 @@
+         treeHeader->addAction(showHeader);
+     }
+ 
+-    QScopedPointer<QItemSelectionModel> selModel(qFileDialogUi->treeView->selectionModel());
+-    qFileDialogUi->treeView->setSelectionModel(qFileDialogUi->listView->selectionModel());
++    QScopedPointer<QItemSelectionModel> selModel(qFileDialogUi->fileDialogTreeView->selectionModel());
++    qFileDialogUi->fileDialogTreeView->setSelectionModel(qFileDialogUi->fileDialogListView->selectionModel());
+ 
+-    QObject::connect(qFileDialogUi->treeView, SIGNAL(activated(QModelIndex)),
++    QObject::connect(qFileDialogUi->fileDialogTreeView, SIGNAL(activated(QModelIndex)),
+                      q, SLOT(_q_enterDirectory(QModelIndex)));
+-    QObject::connect(qFileDialogUi->treeView, SIGNAL(customContextMenuRequested(QPoint)),
++    QObject::connect(qFileDialogUi->fileDialogTreeView, SIGNAL(customContextMenuRequested(QPoint)),
+                      q, SLOT(_q_showContextMenu(QPoint)));
+ #ifndef QT_NO_SHORTCUT
+-    shortcut = new QShortcut(qFileDialogUi->treeView);
++    shortcut = new QShortcut(qFileDialogUi->fileDialogTreeView);
+     shortcut->setKey(QKeySequence(QLatin1String("Delete")));
+     QObject::connect(shortcut, SIGNAL(activated()), q, SLOT(_q_deleteCurrent()));
+ #endif
+ 
+     // Selections
+-    QItemSelectionModel *selections = qFileDialogUi->listView->selectionModel();
++    QItemSelectionModel *selections = qFileDialogUi->fileDialogListView->selectionModel();
+     QObject::connect(selections, SIGNAL(selectionChanged(QItemSelection,QItemSelection)),
+                      q, SLOT(_q_selectionChanged()));
+     QObject::connect(selections, SIGNAL(currentChanged(QModelIndex,QModelIndex)),
+@@ -2432,7 +2432,7 @@
+ {
+     Q_Q(QFileDialog);
+     QActionGroup *actionGroup = qobject_cast<QActionGroup*>(q->sender());
+-    qFileDialogUi->treeView->header()->setSectionHidden(actionGroup->actions().indexOf(action) + 1, !action->isChecked());
++    qFileDialogUi->fileDialogTreeView->header()->setSectionHidden(actionGroup->actions().indexOf(action) + 1, !action->isChecked());
+ }
+ 
+ #ifndef QT_NO_PROXYMODEL
+@@ -2468,8 +2468,8 @@
+         proxyModel->setParent(this);
+         d->proxyModel = proxyModel;
+         proxyModel->setSourceModel(d->model);
+-        d->qFileDialogUi->listView->setModel(d->proxyModel);
+-        d->qFileDialogUi->treeView->setModel(d->proxyModel);
++        d->qFileDialogUi->fileDialogListView->setModel(d->proxyModel);
++        d->qFileDialogUi->fileDialogTreeView->setModel(d->proxyModel);
+ #ifndef QT_NO_FSCOMPLETER
+         d->completer->setModel(d->proxyModel);
+         d->completer->proxyModel = d->proxyModel;
+@@ -2478,8 +2478,8 @@
+             this, SLOT(_q_rowsInserted(QModelIndex)));
+     } else {
+         d->proxyModel = 0;
+-        d->qFileDialogUi->listView->setModel(d->model);
+-        d->qFileDialogUi->treeView->setModel(d->model);
++        d->qFileDialogUi->fileDialogListView->setModel(d->model);
++        d->qFileDialogUi->fileDialogTreeView->setModel(d->model);
+ #ifndef QT_NO_FSCOMPLETER
+         d->completer->setModel(d->model);
+         d->completer->sourceModel = d->model;
+@@ -2488,13 +2488,13 @@
+         connect(d->model, SIGNAL(rowsInserted(QModelIndex,int,int)),
+             this, SLOT(_q_rowsInserted(QModelIndex)));
+     }
+-    QScopedPointer<QItemSelectionModel> selModel(d->qFileDialogUi->treeView->selectionModel());
+-    d->qFileDialogUi->treeView->setSelectionModel(d->qFileDialogUi->listView->selectionModel());
++    QScopedPointer<QItemSelectionModel> selModel(d->qFileDialogUi->fileDialogTreeView->selectionModel());
++    d->qFileDialogUi->fileDialogTreeView->setSelectionModel(d->qFileDialogUi->fileDialogListView->selectionModel());
+ 
+     d->setRootIndex(idx);
+ 
+     // reconnect selection
+-    QItemSelectionModel *selections = d->qFileDialogUi->listView->selectionModel();
++    QItemSelectionModel *selections = d->qFileDialogUi->fileDialogListView->selectionModel();
+     QObject::connect(selections, SIGNAL(selectionChanged(QItemSelection,QItemSelection)),
+                      this, SLOT(_q_selectionChanged()));
+     QObject::connect(selections, SIGNAL(currentChanged(QModelIndex,QModelIndex)),
+@@ -2521,42 +2521,42 @@
+ void QFileDialogPrivate::createToolButtons()
+ {
+     Q_Q(QFileDialog);
+-    qFileDialogUi->backButton->setIcon(q->style()->standardIcon(QStyle::SP_ArrowBack, 0, q));
+-    qFileDialogUi->backButton->setAutoRaise(true);
+-    qFileDialogUi->backButton->setEnabled(false);
+-    QObject::connect(qFileDialogUi->backButton, SIGNAL(clicked()), q, SLOT(_q_navigateBackward()));
+-
+-    qFileDialogUi->forwardButton->setIcon(q->style()->standardIcon(QStyle::SP_ArrowForward, 0, q));
+-    qFileDialogUi->forwardButton->setAutoRaise(true);
+-    qFileDialogUi->forwardButton->setEnabled(false);
+-    QObject::connect(qFileDialogUi->forwardButton, SIGNAL(clicked()), q, SLOT(_q_navigateForward()));
+-
+-    qFileDialogUi->toParentButton->setIcon(q->style()->standardIcon(QStyle::SP_FileDialogToParent, 0, q));
+-    qFileDialogUi->toParentButton->setAutoRaise(true);
+-    qFileDialogUi->toParentButton->setEnabled(false);
+-    QObject::connect(qFileDialogUi->toParentButton, SIGNAL(clicked()), q, SLOT(_q_navigateToParent()));
+-
+-    qFileDialogUi->listModeButton->setIcon(q->style()->standardIcon(QStyle::SP_FileDialogListView, 0, q));
+-    qFileDialogUi->listModeButton->setAutoRaise(true);
+-    qFileDialogUi->listModeButton->setDown(true);
+-    QObject::connect(qFileDialogUi->listModeButton, SIGNAL(clicked()), q, SLOT(_q_showListView()));
+-
+-    qFileDialogUi->detailModeButton->setIcon(q->style()->standardIcon(QStyle::SP_FileDialogDetailedView, 0, q));
+-    qFileDialogUi->detailModeButton->setAutoRaise(true);
+-    QObject::connect(qFileDialogUi->detailModeButton, SIGNAL(clicked()), q, SLOT(_q_showDetailsView()));
+-
+-    QSize toolSize(qFileDialogUi->fileNameEdit->sizeHint().height(), qFileDialogUi->fileNameEdit->sizeHint().height());
+-    qFileDialogUi->backButton->setFixedSize(toolSize);
+-    qFileDialogUi->listModeButton->setFixedSize(toolSize);
+-    qFileDialogUi->detailModeButton->setFixedSize(toolSize);
+-    qFileDialogUi->forwardButton->setFixedSize(toolSize);
+-    qFileDialogUi->toParentButton->setFixedSize(toolSize);
+-
+-    qFileDialogUi->newFolderButton->setIcon(q->style()->standardIcon(QStyle::SP_FileDialogNewFolder, 0, q));
+-    qFileDialogUi->newFolderButton->setFixedSize(toolSize);
+-    qFileDialogUi->newFolderButton->setAutoRaise(true);
+-    qFileDialogUi->newFolderButton->setEnabled(false);
+-    QObject::connect(qFileDialogUi->newFolderButton, SIGNAL(clicked()), q, SLOT(_q_createDirectory()));
++    qFileDialogUi->toolButton->setIcon(q->style()->standardIcon(QStyle::SP_ArrowBack, 0, q));
++    qFileDialogUi->toolButton->setAutoRaise(true);
++    qFileDialogUi->toolButton->setEnabled(false);
++    QObject::connect(qFileDialogUi->toolButton, SIGNAL(clicked()), q, SLOT(_q_navigateBackward()));
++
++    qFileDialogUi->toolButton1->setIcon(q->style()->standardIcon(QStyle::SP_ArrowForward, 0, q));
++    qFileDialogUi->toolButton1->setAutoRaise(true);
++    qFileDialogUi->toolButton1->setEnabled(false);
++    QObject::connect(qFileDialogUi->toolButton1, SIGNAL(clicked()), q, SLOT(_q_navigateForward()));
++
++    qFileDialogUi->toolButton2->setIcon(q->style()->standardIcon(QStyle::SP_FileDialogToParent, 0, q));
++    qFileDialogUi->toolButton2->setAutoRaise(true);
++    qFileDialogUi->toolButton2->setEnabled(false);
++    QObject::connect(qFileDialogUi->toolButton2, SIGNAL(clicked()), q, SLOT(_q_navigateToParent()));
++
++    qFileDialogUi->toolButton4->setIcon(q->style()->standardIcon(QStyle::SP_FileDialogListView, 0, q));
++    qFileDialogUi->toolButton4->setAutoRaise(true);
++    qFileDialogUi->toolButton4->setDown(true);
++    QObject::connect(qFileDialogUi->toolButton4, SIGNAL(clicked()), q, SLOT(_q_showListView()));
++
++    qFileDialogUi->toolButton5->setIcon(q->style()->standardIcon(QStyle::SP_FileDialogDetailedView, 0, q));
++    qFileDialogUi->toolButton5->setAutoRaise(true);
++    QObject::connect(qFileDialogUi->toolButton5, SIGNAL(clicked()), q, SLOT(_q_showDetailsView()));
++
++    QSize toolSize(qFileDialogUi->fileDialogLineEdit->sizeHint().height(), qFileDialogUi->fileDialogLineEdit->sizeHint().height());
++    qFileDialogUi->toolButton->setFixedSize(toolSize);
++    qFileDialogUi->toolButton4->setFixedSize(toolSize);
++    qFileDialogUi->toolButton5->setFixedSize(toolSize);
++    qFileDialogUi->toolButton1->setFixedSize(toolSize);
++    qFileDialogUi->toolButton2->setFixedSize(toolSize);
++
++    qFileDialogUi->toolButton3->setIcon(q->style()->standardIcon(QStyle::SP_FileDialogNewFolder, 0, q));
++    qFileDialogUi->toolButton3->setFixedSize(toolSize);
++    qFileDialogUi->toolButton3->setAutoRaise(true);
++    qFileDialogUi->toolButton3->setEnabled(false);
++    QObject::connect(qFileDialogUi->toolButton3, SIGNAL(clicked()), q, SLOT(_q_createDirectory()));
+ }
+ 
+ /*!
+@@ -2620,9 +2620,9 @@
+ {
+     Q_Q(QFileDialog);
+     QDir dir(model->rootDirectory());
+-    qFileDialogUi->toParentButton->setEnabled(dir.exists());
++    qFileDialogUi->toolButton2->setEnabled(dir.exists());
+     qFileDialogUi->sidebar->selectUrl(QUrl::fromLocalFile(newPath));
+-    q->setHistory(qFileDialogUi->lookInCombo->history());
++    q->setHistory(qFileDialogUi->fileDialogComboBox->history());
+ 
+     if (currentHistoryLocation < 0 || currentHistory.value(currentHistoryLocation) != QDir::toNativeSeparators(newPath)) {
+         while (currentHistoryLocation >= 0 && currentHistoryLocation + 1 < currentHistory.count()) {
+@@ -2631,8 +2631,8 @@
+         currentHistory.append(QDir::toNativeSeparators(newPath));
+         ++currentHistoryLocation;
+     }
+-    qFileDialogUi->forwardButton->setEnabled(currentHistory.size() - currentHistoryLocation > 1);
+-    qFileDialogUi->backButton->setEnabled(currentHistoryLocation > 0);
++    qFileDialogUi->toolButton1->setEnabled(currentHistory.size() - currentHistoryLocation > 1);
++    qFileDialogUi->toolButton->setEnabled(currentHistoryLocation > 0);
+ }
+ 
+ /*!
+@@ -2694,7 +2694,7 @@
+ void QFileDialogPrivate::_q_createDirectory()
+ {
+     Q_Q(QFileDialog);
+-    qFileDialogUi->listView->clearSelection();
++    qFileDialogUi->fileDialogListView->clearSelection();
+ 
+     QString newFolderString = QFileDialog::tr("New Folder");
+     QString folderName = newFolderString;
+@@ -2713,29 +2713,29 @@
+ 
+     index = select(index);
+     if (index.isValid()) {
+-        qFileDialogUi->treeView->setCurrentIndex(index);
++        qFileDialogUi->fileDialogTreeView->setCurrentIndex(index);
+         currentView()->edit(index);
+     }
+ }
+ 
+ void QFileDialogPrivate::_q_showListView()
+ {
+-    qFileDialogUi->listModeButton->setDown(true);
+-    qFileDialogUi->detailModeButton->setDown(false);
+-    qFileDialogUi->treeView->hide();
+-    qFileDialogUi->listView->show();
+-    qFileDialogUi->stackedWidget->setCurrentWidget(qFileDialogUi->listView->parentWidget());
+-    qFileDialogUi->listView->doItemsLayout();
++    qFileDialogUi->toolButton4->setDown(true);
++    qFileDialogUi->toolButton5->setDown(false);
++    qFileDialogUi->fileDialogTreeView->hide();
++    qFileDialogUi->fileDialogListView->show();
++    qFileDialogUi->stackedWidget->setCurrentWidget(qFileDialogUi->fileDialogListView->parentWidget());
++    qFileDialogUi->fileDialogListView->doItemsLayout();
+ }
+ 
+ void QFileDialogPrivate::_q_showDetailsView()
+ {
+-    qFileDialogUi->listModeButton->setDown(false);
+-    qFileDialogUi->detailModeButton->setDown(true);
+-    qFileDialogUi->listView->hide();
+-    qFileDialogUi->treeView->show();
+-    qFileDialogUi->stackedWidget->setCurrentWidget(qFileDialogUi->treeView->parentWidget());
+-    qFileDialogUi->treeView->doItemsLayout();
++    qFileDialogUi->toolButton4->setDown(false);
++    qFileDialogUi->toolButton5->setDown(true);
++    qFileDialogUi->fileDialogListView->hide();
++    qFileDialogUi->fileDialogTreeView->show();
++    qFileDialogUi->stackedWidget->setCurrentWidget(qFileDialogUi->fileDialogTreeView->parentWidget());
++    qFileDialogUi->fileDialogTreeView->doItemsLayout();
+ }
+ 
+ /*!
+@@ -2751,9 +2751,9 @@
+     Q_Q(QFileDialog);
+     QAbstractItemView *view = 0;
+     if (q->viewMode() == QFileDialog::Detail)
+-        view = qFileDialogUi->treeView;
++        view = qFileDialogUi->fileDialogTreeView;
+     else
+-        view = qFileDialogUi->listView;
++        view = qFileDialogUi->fileDialogListView;
+     QModelIndex index = view->indexAt(position);
+     index = mapToSource(index.sibling(index.row(), 0));
+ 
+@@ -2768,8 +2768,8 @@
+         menu.addSeparator();
+     }
+     menu.addAction(showHiddenAction);
+-    if (qFileDialogUi->newFolderButton->isVisible()) {
+-        newFolderAction->setEnabled(qFileDialogUi->newFolderButton->isEnabled());
++    if (qFileDialogUi->toolButton3->isVisible()) {
++        newFolderAction->setEnabled(qFileDialogUi->toolButton3->isEnabled());
+         menu.addAction(newFolderAction);
+     }
+     menu.exec(view->viewport()->mapToGlobal(position));
+@@ -2782,12 +2782,12 @@
+ void QFileDialogPrivate::_q_renameCurrent()
+ {
+     Q_Q(QFileDialog);
+-    QModelIndex index = qFileDialogUi->listView->currentIndex();
++    QModelIndex index = qFileDialogUi->fileDialogListView->currentIndex();
+     index = index.sibling(index.row(), 0);
+     if (q->viewMode() == QFileDialog::List)
+-        qFileDialogUi->listView->edit(index);
++        qFileDialogUi->fileDialogListView->edit(index);
+     else
+-        qFileDialogUi->treeView->edit(index);
++        qFileDialogUi->fileDialogTreeView->edit(index);
+ }
+ 
+ bool QFileDialogPrivate::removeDirectory(const QString &path)
+@@ -2806,10 +2806,10 @@
+     if (model->isReadOnly())
+         return;
+ 
+-    QModelIndexList list = qFileDialogUi->listView->selectionModel()->selectedRows();
++    QModelIndexList list = qFileDialogUi->fileDialogListView->selectionModel()->selectedRows();
+     for (int i = list.count() - 1; i >= 0; --i) {
+         QModelIndex index = list.at(i);
+-        if (index == qFileDialogUi->listView->rootIndex())
++        if (index == qFileDialogUi->fileDialogListView->rootIndex())
+             continue;
+ 
+         index = mapToSource(index.sibling(index.row(), 0));
+@@ -2856,13 +2856,13 @@
+ void QFileDialogPrivate::_q_autoCompleteFileName(const QString &text)
+ {
+     if (text.startsWith(QLatin1String("//")) || text.startsWith(QLatin1Char('\\'))) {
+-        qFileDialogUi->listView->selectionModel()->clearSelection();
++        qFileDialogUi->fileDialogListView->selectionModel()->clearSelection();
+         return;
+     }
+ 
+     QStringList multipleFiles = typedFiles();
+     if (multipleFiles.count() > 0) {
+-        QModelIndexList oldFiles = qFileDialogUi->listView->selectionModel()->selectedRows();
++        QModelIndexList oldFiles = qFileDialogUi->fileDialogListView->selectionModel()->selectedRows();
+         QModelIndexList newFiles;
+         for (int i = 0; i < multipleFiles.count(); ++i) {
+             QModelIndex idx = model->index(multipleFiles.at(i));
+@@ -2875,7 +2875,7 @@
+             select(newFiles.at(i));
+         if (lineEdit()->hasFocus())
+             for (int i = 0; i < oldFiles.count(); ++i)
+-                qFileDialogUi->listView->selectionModel()->select(oldFiles.at(i),
++                qFileDialogUi->fileDialogListView->selectionModel()->select(oldFiles.at(i),
+                     QItemSelectionModel::Toggle | QItemSelectionModel::Rows);
+     }
+ }
+@@ -2886,7 +2886,7 @@
+ void QFileDialogPrivate::_q_updateOkButton()
+ {
+     Q_Q(QFileDialog);
+-    QPushButton *button =  qFileDialogUi->buttonBox->button((acceptMode == QFileDialog::AcceptOpen)
++    QPushButton *button =  qFileDialogUi->dialogButtonBox->button((acceptMode == QFileDialog::AcceptOpen)
+                     ? QDialogButtonBox::Open : QDialogButtonBox::Save);
+     if (!button)
+         return;
+@@ -3028,9 +3028,9 @@
+  #ifndef QT_NO_MESSAGEBOX
+     Q_Q(QFileDialog);
+ #endif
+-    QModelIndex index = qFileDialogUi->lookInCombo->model()->index(qFileDialogUi->lookInCombo->currentIndex(),
+-                                                    qFileDialogUi->lookInCombo->modelColumn(),
+-                                                    qFileDialogUi->lookInCombo->rootModelIndex());
++    QModelIndex index = qFileDialogUi->fileDialogComboBox->model()->index(qFileDialogUi->fileDialogComboBox->currentIndex(),
++                                                    qFileDialogUi->fileDialogComboBox->modelColumn(),
++                                                    qFileDialogUi->fileDialogComboBox->rootModelIndex());
+     QString path2 = path;
+     if (!index.isValid())
+         index = mapFromSource(model->index(getEnvironmentVariable(path)));
+@@ -3068,12 +3068,12 @@
+     \internal
+ 
+     Sets the current name filter to be nameFilter and
+-    update the qFileDialogUi->fileNameEdit when in AcceptSave mode with the new extension.
++    update the qFileDialogUi->fileDialogLineEdit when in AcceptSave mode with the new extension.
+ */
+ void QFileDialogPrivate::_q_useNameFilter(int index)
+ {
+     if (index == nameFilters.size()) {
+-        QAbstractItemModel *comboModel = qFileDialogUi->fileTypeCombo->model();
++        QAbstractItemModel *comboModel = qFileDialogUi->comboBox->model();
+         nameFilters.append(comboModel->index(comboModel->rowCount() - 1, 0).data().toString());
+     }
+ 
+@@ -3090,7 +3090,7 @@
+             const int fileNameExtensionLength = fileNameExtension.count();
+             fileName.replace(fileName.count() - fileNameExtensionLength,
+                              fileNameExtensionLength, newNameFilterExtension);
+-            qFileDialogUi->listView->clearSelection();
++            qFileDialogUi->fileDialogListView->clearSelection();
+             lineEdit()->setText(fileName);
+         }
+     }
+@@ -3106,7 +3106,7 @@
+ */
+ void QFileDialogPrivate::_q_selectionChanged()
+ {
+-    QModelIndexList indexes = qFileDialogUi->listView->selectionModel()->selectedRows();
++    QModelIndexList indexes = qFileDialogUi->fileDialogListView->selectionModel()->selectedRows();
+     bool stripDirs = (fileMode != QFileDialog::DirectoryOnly && fileMode != QFileDialog::Directory);
+ 
+     QStringList allFiles;
+@@ -3151,11 +3151,11 @@
+ */
+ void QFileDialogPrivate::_q_rowsInserted(const QModelIndex &parent)
+ {
+-    if (!qFileDialogUi->treeView
+-        || parent != qFileDialogUi->treeView->rootIndex()
+-        || !qFileDialogUi->treeView->selectionModel()
+-        || qFileDialogUi->treeView->selectionModel()->hasSelection()
+-        || qFileDialogUi->treeView->model()->rowCount(parent) == 0)
++    if (!qFileDialogUi->fileDialogTreeView
++        || parent != qFileDialogUi->fileDialogTreeView->rootIndex()
++        || !qFileDialogUi->fileDialogTreeView->selectionModel()
++        || qFileDialogUi->fileDialogTreeView->selectionModel()->hasSelection()
++        || qFileDialogUi->fileDialogTreeView->model()->rowCount(parent) == 0)
+         return;
+ }
+ 

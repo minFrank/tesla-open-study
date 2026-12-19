@@ -1,0 +1,19 @@
+--- a/tools/linguist/shared/translator.cpp
++++ b/tools/linguist/shared/translator.cpp
+@@ -287,10 +287,12 @@
+ 
+     QString fmt = guessFormat(filename, format);
+ 
+-    foreach (const FileFormat &format, registeredFileFormats()) {
+-        if (fmt == format.extension) {
+-            if (format.loader)
+-                return (*format.loader)(*this, file, cd);
++    const QList<FileFormat> &formats = registeredFileFormats();
++    for (int fi = 0; fi < formats.size(); ++fi) {
++        const FileFormat &fmtInfo = formats.at(fi);
++        if (fmt == fmtInfo.extension) {
++            if (fmtInfo.loader)
++                return (*fmtInfo.loader)(*this, file, cd);
+             cd.appendError(QString(QLatin1String("No loader for format %1 found"))
+                 .arg(fmt));
+             return false;

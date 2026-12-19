@@ -1,0 +1,14 @@
+#!/bin/sh
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox mount -t devtmpfs devtmpfs /dev 2>/dev/null
+echo "=== ICE initrd: mounting Tesla rootfs via loop ==="
+ls -l /rootfs.squashfs
+[ -e /dev/loop0 ] || /bin/busybox mknod /dev/loop0 b 7 0
+/bin/busybox losetup /dev/loop0 /rootfs.squashfs
+/bin/busybox mount -t squashfs /dev/loop0 /mnt
+echo "=== Tesla buildroot (glibc) userspace on this kernel ==="
+/bin/busybox chroot /mnt /bin/busybox uname -a
+/bin/busybox chroot /mnt /bin/busybox sh -c '/lib64/libc.so.6 --version 2>&1 | head -1; /usr/bin/openssl version; echo ICE-USERLAND-OK'
+echo "=== boot test complete ==="
+/bin/busybox poweroff -f

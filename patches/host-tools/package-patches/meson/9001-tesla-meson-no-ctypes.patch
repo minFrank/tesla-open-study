@@ -1,0 +1,29 @@
+--- a/mesonbuild/dependencies/base.py
++++ b/mesonbuild/dependencies/base.py
+@@ -26,7 +26,7 @@
+ import textwrap
+ import platform
+ import itertools
+-import ctypes
++
+ from enum import Enum
+ from pathlib import PurePath
+ 
+@@ -1354,7 +1354,7 @@
+ set(CMAKE_C_COMPILER_WORKS TRUE)
+ set(CMAKE_C_ABI_COMPILED TRUE)
+ set(CMAKE_SIZEOF_VOID_P "{}")
+-'''.format(os.path.realpath(__file__), ctypes.sizeof(ctypes.c_voidp)))
++'''.format(os.path.realpath(__file__), 8))
+ 
+         if not os.path.exists(cxx_comp):
+             with open(cxx_comp, 'w') as fp:
+@@ -1366,7 +1366,7 @@
+ set(CMAKE_CXX_COMPILER_WORKS TRUE)
+ set(CMAKE_CXX_ABI_COMPILED TRUE)
+ set(CMAKE_SIZEOF_VOID_P "{}")
+-'''.format(os.path.realpath(__file__), ctypes.sizeof(ctypes.c_voidp)))
++'''.format(os.path.realpath(__file__), 8))
+ 
+     def _setup_cmake_dir(self):
+         # Setup the CMake build environment and return the "build" directory

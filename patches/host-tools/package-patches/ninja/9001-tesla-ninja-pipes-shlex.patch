@@ -1,0 +1,11 @@
+--- a/configure.py
++++ b/configure.py
+@@ -23,7 +23,7 @@
+ 
+ from optparse import OptionParser
+ import os
+-import pipes
++import shlex as pipes
+ import string
+ import subprocess
+ import sys

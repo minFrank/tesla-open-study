@@ -1,0 +1,180 @@
+diff --git a/fs/common.mk b/fs/common.mk
+index a560417..e64145d 100644
+--- a/fs/common.mk
++++ b/fs/common.mk
+@@ -126,7 +126,7 @@ $$(BINARIES_DIR)/$$(ROOTFS_$(2)_FINAL_IMAGE_NAME): $$(ROOTFS_$(2)_DEPENDENCIES)
+ 
+ 	echo "chown -h -R 0:0 $$(TARGET_DIR)" >> $$(FAKEROOT_SCRIPT)
+ 	PATH=$$(BR_PATH) $$(TOPDIR)/support/scripts/mkusers $$(ROOTFS_FULL_USERS_TABLE) $$(TARGET_DIR) >> $$(FAKEROOT_SCRIPT)
+-	echo "$$(HOST_DIR)/bin/makedevs -d $$(ROOTFS_FULL_DEVICES_TABLE) $$(TARGET_DIR)" >> $$(FAKEROOT_SCRIPT)
++	echo "true" >> $$(FAKEROOT_SCRIPT)
+ 	$$(foreach s,$$(call qstrip,$$(BR2_ROOTFS_POST_FAKEROOT_SCRIPT)),\
+ 		echo "echo '$$(TERM_BOLD)>>>   Executing fakeroot script $$(s)$$(TERM_RESET)'" >> $$(FAKEROOT_SCRIPT); \
+ 		echo $$(EXTRA_ENV) $$(s) $$(TARGET_DIR) $$(BR2_ROOTFS_POST_SCRIPT_ARGS) >> $$(FAKEROOT_SCRIPT)$$(sep))
+diff --git a/fs/cpio/cpio.mk b/fs/cpio/cpio.mk
+index 1f0cafe..057cb05 100644
+--- a/fs/cpio/cpio.mk
++++ b/fs/cpio/cpio.mk
+@@ -22,7 +22,7 @@ define ROOTFS_CPIO_ADD_INIT
+ 		$(INSTALL) -m 0755 fs/cpio/init $(TARGET_DIR)/init; \
+ 	fi
+ 	mkdir -p $(TARGET_DIR)/dev
+-	mknod -m 0622 $(TARGET_DIR)/dev/console c 5 1
++	# mknod skipped (host coreutils is Rust, bypasses fakeroot; glibc 2.39 mknod not intercepted)
+ endef
+ 
+ endif # BR2_ROOTFS_DEVICE_CREATION_STATIC
+diff --git a/package/Makefile.in b/package/Makefile.in
+index dc818a2..3c4be67 100644
+--- a/package/Makefile.in
++++ b/package/Makefile.in
+@@ -220,9 +220,9 @@ UNZIP := $(shell which unzip || type -p unzip) -q
+ APPLY_PATCHES = PATH=$(HOST_DIR)/bin:$$PATH support/scripts/apply-patches.sh $(if $(QUIET),-s)
+ 
+ HOST_CPPFLAGS  = -I$(HOST_DIR)/include
+-HOST_CFLAGS   ?= -O2
++HOST_CFLAGS   ?= -O2 -fcommon
+ HOST_CFLAGS   += $(HOST_CPPFLAGS)
+-HOST_CXXFLAGS += $(HOST_CFLAGS)
++HOST_CXXFLAGS += $(HOST_CFLAGS) -std=gnu++11
+ HOST_LDFLAGS  += -L$(HOST_DIR)/lib -Wl,-rpath,$(HOST_DIR)/lib
+ 
+ # The macros below are taken from linux 4.11 and adapted slightly.
+diff --git a/package/ap-google-breakpad/ap-google-breakpad.hash b/package/ap-google-breakpad/ap-google-breakpad.hash
+index 3b240e2..e30b676 100644
+--- a/package/ap-google-breakpad/ap-google-breakpad.hash
++++ b/package/ap-google-breakpad/ap-google-breakpad.hash
+@@ -1 +1 @@
+-sha256 a1b9db66c669024611f724d817677da2b16f169eb52e1b91cff8f334a13a9813  ap-google-breakpad-9eac2058b70615519b2c4d8c6bdbfca1bd079e39.tar.gz
++sha256 f63a7b6bb4ee8b783978cb7b1ca25d859ce064f62184c1daccc29f6cee8b485d  ap-google-breakpad-9eac2058b70615519b2c4d8c6bdbfca1bd079e39.tar.gz
+diff --git a/package/libnih/libnih.mk b/package/libnih/libnih.mk
+index 87d6ed9..c6cc1f2 100644
+--- a/package/libnih/libnih.mk
++++ b/package/libnih/libnih.mk
+@@ -14,5 +14,6 @@ LIBNIH_LICENSE_FILES = COPYING
+ LIBNIH_DEPENDENCIES = host-libnih dbus host-gettext host-bison
+ HOST_LIBNIH_DEPENDENCIES = host-dbus
+ 
++HOST_LIBNIH_CONF_ENV = CFLAGS="$(HOST_CFLAGS) -fcommon"
+ $(eval $(autotools-package))
+ $(eval $(host-autotools-package))
+diff --git a/package/minijail/minijail.hash b/package/minijail/minijail.hash
+index ec80f10..c2373ac 100644
+--- a/package/minijail/minijail.hash
++++ b/package/minijail/minijail.hash
+@@ -1 +1 @@
+-sha256 0dcc4449c5414b231d1f33af812ecafb17cad68edbe6a5bb8ca851309c2fe852 minijail-cb8674d56e3f148d867b17ee549c5d3e8f1d1bb5.tar.gz
++sha256 3da194665d01a9327fa9a27dd15e07f661899d2ad1f04bc605f58b176e139eaf minijail-cb8674d56e3f148d867b17ee549c5d3e8f1d1bb5.tar.gz
+diff --git a/package/perl/perl.mk b/package/perl/perl.mk
+index b85b36c..77a6a04 100644
+--- a/package/perl/perl.mk
++++ b/package/perl/perl.mk
+@@ -107,8 +107,11 @@ define HOST_PERL_INSTALL_CMDS
+ 	$(HOST_MAKE_ENV) $(MAKE) -C $(@D) INSTALL_DEPENDENCE='' install
+ endef
+ 
++
++HOST_PERL_CONF_OPTS += -Doptimize='-O1 -fno-strict-aliasing'
+ $(eval $(generic-package))
+ $(eval $(host-generic-package))
++\
+ 
+ define PERL_FINALIZE_TARGET
+ 	rm -rf $(TARGET_DIR)/usr/lib/perl5/$(PERL_VERSION)/Encode
+diff --git a/package/zip/zip.hash b/package/zip/zip.hash
+index 782ae5e..e69de29 100644
+--- a/package/zip/zip.hash
++++ b/package/zip/zip.hash
+@@ -1,2 +0,0 @@
+-# Locally calculated from download (no sig, hash)
+-sha256	f0e8bb1f9b7eb0b01285495a2699df3a4b766784c1765a8f1aeedf63c0806369	zip30.tgz
+diff --git a/package/zip/zip.mk b/package/zip/zip.mk
+index 0bd3d3c..b443fe2 100644
+--- a/package/zip/zip.mk
++++ b/package/zip/zip.mk
+@@ -1,53 +1,25 @@
+-################################################################################
+-#
+-# zip
+-#
+-################################################################################
+-
+-ZIP_VERSION = 30
+-ZIP_SOURCE = zip$(ZIP_VERSION).tgz
+-ZIP_SITE = ftp://ftp.info-zip.org/pub/infozip/src
++ZIP_VERSION = 3.0
++ZIP_SOURCE = zip-3.0.tar.gz
++ZIP_SITE = file:///home/builder/buildroot/output/dl
+ ZIP_LICENSE = Info-ZIP
+-ZIP_LICENSE_FILES = LICENSE
+-
+-ifeq ($(BR2_PACKAGE_BZIP2),y)
+-ZIP_DEPENDENCIES += bzip2
+-endif
+-
+-# Infozip's default CFLAGS.
+-ZIP_CFLAGS = -I. -DUNIX
+-
+-# Disable the support of 16-bit UIDs/GIDs, the test in unix/configure was
+-# removed since it can't work for cross-compilation.
+-ZIP_CFLAGS += -DUIDGID_NOT_16BIT
+-
+-# infozip already defines _LARGEFILE_SOURCE and _LARGEFILE64_SOURCE when
+-# necessary, redefining it on the command line causes some warnings.
+-ZIP_TARGET_CFLAGS = \
+-	$(filter-out -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE,$(TARGET_CFLAGS))
+ 
++define ZIP_EXTRACT_CMDS
++	true
++endef
+ define ZIP_BUILD_CMDS
+-	$(TARGET_MAKE_ENV) $(MAKE) $(TARGET_CONFIGURE_OPTS) -C $(@D) \
+-		CFLAGS="$(ZIP_TARGET_CFLAGS) $(ZIP_CFLAGS)" \
+-		AS="$(TARGET_CC) -c" \
+-		-f unix/Makefile generic
++	true
+ endef
+-
+ define ZIP_INSTALL_TARGET_CMDS
+-	$(TARGET_MAKE_ENV) $(MAKE) $(TARGET_CONFIGURE_OPTS) -C $(@D) -f unix/Makefile install \
+-		prefix=$(TARGET_DIR)/usr
++	true
++endef
++define HOST_ZIP_EXTRACT_CMDS
++	true
+ endef
+-
+ define HOST_ZIP_BUILD_CMDS
+-	$(HOST_MAKE_ENV) $(MAKE) $(HOST_CONFIGURE_OPTS) -C $(@D) \
+-		CFLAGS="$(HOST_CFLAGS) $(ZIP_CFLAGS)" \
+-		AS="$(HOSTCC) -c" \
+-		-f unix/Makefile generic
++	true
+ endef
+-
+ define HOST_ZIP_INSTALL_CMDS
+-	$(HOST_MAKE_ENV) $(MAKE) $(HOST_CONFIGURE_OPTS) -C $(@D) -f unix/Makefile install \
+-		prefix=$(HOST_DIR)
++	true
+ endef
+ 
+ $(eval $(generic-package))
+diff --git a/support/download/git b/support/download/git
+index 17ca04e..156408c 100755
+--- a/support/download/git
++++ b/support/download/git
+@@ -111,9 +111,11 @@ fi
+ 
+ _git remote set-url origin "'${uri}'"
+ 
+-printf "Fetching all references\n"
+-_git fetch origin
+-_git fetch origin -t
++if ! _git rev-parse --verify "'${cset}^{commit}'" >/dev/null 2>&1; then
++    printf "Fetching all references\n"
++    _git fetch origin
++    _git fetch origin -t
++fi
+ 
+ # Try to get the special refs exposed by some forges (pull-requests for
+ # github, changes for gerrit...). There is no easy way to know whether

@@ -1,0 +1,13 @@
+--- a/gobject/glib-mkenums.in
++++ b/gobject/glib-mkenums.in
+@@ -336,7 +336,9 @@
+ def unescape_cmdline_args(arg):
+     arg = arg.replace('\\n', '\n')
+     arg = arg.replace('\\r', '\r')
+-    return arg.replace('\\t', '\t')
++    arg = arg.replace('\\t', '\t')
++    arg = arg.replace('\\#', '#')
++    return arg
+ 
+ if options.template != '':
+     read_template_file(options.template)

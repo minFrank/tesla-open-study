@@ -1,0 +1,16 @@
+606550818caf823b71ad4497417be8bb85ebf9db7c428b4d58cc5596cdc4517a  ./README.md
+18623f76610df2601c298d6f65aec844acb028476e7765791a1653f52f67843c  ./apply-host-tools.sh
+89daee05d9634011d0752a3d531def1f0168b498ab9f0310116ad83f06e0d8a6  ./buildroot/0001-tesla-e2fsprogs-vsomeip-build-hooks.patch
+dc7368c53898c6a7b6ee079b5de1e377d575e1c5ed3b5afb6330db0b402079b9  ./package-patches/cmake/9001-tesla-cmake-limits-include.patch
+f5402ace904f867284ffb02c7967db0b71cb9112437aa5007151235fb718b0fa  ./package-patches/fakeroot/9001-tesla-fakeroot-stat-ver.patch
+f2551c4e8b7ac52dd21d7beee75708c4077594a599dcf7ba53eddc218b18d9d7  ./package-patches/glibc/glibc-2.28-94-g4aeff335ca19286ee2382d8eba794ae5fd49281a/9001-tesla-glibc-gnu-makefile-deps.patch
+0097bd69e3e677b2c4ff830d4aa0d9beda2d53f189e8706801c26b2d6eda830d  ./package-patches/google-breakpad/9001-tesla-breakpad-tgkill-max.patch
+129b0eba770f3cc3c736e88865a9de38822ebd4ff864edc2795285909c1416d3  ./package-patches/grpc/9001-tesla-grpc-gettid.patch
+68a78e866b05d47fe0fa32ee49d433648175b242eb49a2d1d98a439d0e702ef8  ./package-patches/libglib2/9001-tesla-libglib2-warn-format-overflow.patch
+57df827737f3862b15fbdc50f62523dfbde9cfbb6a9599e2ef582888e01ad6a9  ./package-patches/libglib2/9002-tesla-glib-mkenums-hash-escape.patch
+adb73f054f5e10238c4557eff82d132d5902a395d30684d7a77470e1022dcc5c  ./package-patches/m4/9001-tesla-m4-sigstksz.patch
+3862555ce948e0301be8bf983ed1ba3aeb3e1a64dd505b613e8fe42b0c7aeda0  ./package-patches/meson/9001-tesla-meson-no-ctypes.patch
+c2efb6c6a1f20d3ad8b96aebcc8f71994449531d3e47195a76dbeb33b00319c8  ./package-patches/ninja/9001-tesla-ninja-pipes-shlex.patch
+818741bd51e515f881b0a03b76614a65dae8cdef009cf3ddcaca49e26ac23b47  ./package-patches/python/9001-tesla-python2-sinpi.patch
+fe2dcb4c3aa1304983f8af73670edab077f2b8757d1e1cdcfc6ff5017108e7b4  ./package-patches/python3/9001-tesla-python3-sinpi.patch
+bc63f47216afa91dc277b026f648df5e1b76e822b8845a61f57a4c8cd310058f  ./package-patches/python3/9002-tesla-python3-minimal-uuid.patch
