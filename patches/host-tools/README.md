@@ -59,7 +59,7 @@
 
 ## 3. 还不够的地方
 
-- **AP HW2 的非 host 部分**已另存到 `../ap-hw2/`：3.18 内核私有同级仓库路径补丁、AP 配置、rootfs 设备节点/属主后处理脚本；AP 产物在 `../../out/ap-hw2/`。
+- **AP HW2 的非 host 部分**已另存到 `../ap-hw2/`：3.18 内核私有同级仓库路径补丁、AP 配置、rootfs 设备节点/属主后处理脚本；AP 产物在 `../../records/ap-hw2/`。
 - **AP HW3 rootfs** 仍未构建。
 - **完整 clean rebuild**仍未做（全量数小时）。
 - **AP 嵌套 initramfs**（`linux-initramfs-1`）使用同一个 Buildroot package 目录，理论上有包补丁就会生效；没有单独 clean 验证。

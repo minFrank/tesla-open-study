@@ -16,24 +16,21 @@
 | AMD / Info-Ryzen | 未编译 | 配置线索见 `records/audit-20261216/` |
 | coreboot | 未编译 | — |
 
-“AP HW3 只到内核”“ICE 跑到用户态”分别表示什么，见 `docs/REPRO.md` 和 `docs/COMPILE-FINDINGS.md`。它们都不是一整套可上车的特斯拉系统。
+“AP HW3 只到内核”“ICE 跑到用户态”分别表示什么，见 `docs/REPRO.md` 和 `docs/FINDINGS.md`。它们都不是一整套可上车的特斯拉系统。
 
 ## 仓库结构
 
 ```text
-docs/       构建说明、复现步骤、结论和详细证据
+docs/       构建结果与技术发现、ICE 复现步骤
 patches/    AP HW2、ICE、host-tools 的补丁、配置和修复脚本
 records/    构建日志、启动日志、配置、校验和与产物清单
 evidence/   原始运行日志
-scripts/    辅助脚本
 ```
 
 几个入口：
 
+- `docs/FINDINGS.md`：三轮构建的结果、环境与主要问题
 - `docs/REPRO.md`：ICE x86 构建与 QEMU 启动的复现步骤
-- `docs/BUILD-NOTES.md`：最初的目录规划、环境与编译步骤
-- `docs/COMPILE-FINDINGS.md`：这轮构建的结论和边界
-- `docs/EVIDENCE.md`：逐项来源与证据记录
 - `patches/*/README.md`：各组补丁的用途
 
 ## 上游与版本
@@ -45,7 +42,7 @@ scripts/    辅助脚本
 - `teslamotors/coreboot`：`tesla-4.6-hw3`、`tesla-4.12-amd`
 - `teslamotors/vehicle-command`、`teslamotors/liblithium`（仅主机侧构建）
 
-具体 commit、工具链和产物校验值见 `docs/REPRO.md`、`docs/BUILD-NOTES.md` 与各 `SHA256SUMS`。
+具体 commit、工具链和产物校验值见 `docs/FINDINGS.md`、`docs/REPRO.md` 与各 `SHA256SUMS`。
 
 ## 没有入库的东西
 
@@ -53,7 +50,7 @@ scripts/    辅助脚本
 - 完整构建目录（约 278 MB）和内核、rootfs、initrd 等二进制产物；
 - 特斯拉专有二进制、Toolbox、实车数据。
 
-这样处理是为了让仓库保持可浏览、可复制。大产物的大小和 SHA-256 记录在对应 `records/*/SHA256SUMS` 与 `docs/EVIDENCE.md` 中，按 `docs/REPRO.md` 可重新生成。
+这样处理是为了让仓库保持可浏览、可复制。大产物的大小和 SHA-256 记录在对应 `records/*/SHA256SUMS` 与 `docs/FINDINGS.md` 中，按 `docs/REPRO.md` 可重新生成。
 
 ## 许可
 

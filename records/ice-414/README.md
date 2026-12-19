@@ -7,7 +7,7 @@
 依赖：WSL2 + `qemu-system-x86_64`。
 
 ```bash
-bash /mnt/d/study/ai-jms/tesla-build/out/ice-414/boot-ice-4.14.sh
+bash records/ice-414/boot-ice-4.14.sh
 ```
 
 预期关键输出：
@@ -26,7 +26,7 @@ reboot: Power down
 - `rootfs.squashfs`：buildroot 编出的 rootfs（105.9 MB）。
 - `ice-boot.cpio`：启动内存盘（static busybox + rootfs + /init；启动用的就是它）。
 - `boot.log`：原始启动日志。
-- `boot-from-d.log`：用本目录归档产物、从 `/mnt/d` 复测启动的日志。
+- `boot-from-d.log`：用本目录归档产物复测启动的日志。
 - `config-ice-4.14`：构建配置。
 - `boot-ice-4.14.sh`：QEMU 启动脚本。
 - `SHA256SUMS`：校验和。

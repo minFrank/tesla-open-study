@@ -1,13 +1,15 @@
 # 特斯拉 ICE x86（Linux 4.14）复现说明
 
 更新：2026-12-15
-范围：`tesla-build` 里 2026-12-15 下午 ICE x86 这一轮（buildroot 2019.02 + intel-4.14 + QEMU 启动验证）。
-相关文章材料：`ep02/COMPILE-FINDINGS.md` 第九节、`ep02/STATUS.md`、`ep02/evidence/ice-414-boot.log`。
-AP HW2 的补丁/脚本/产物另见 `patches/ap-hw2/` 与 `out/ap-hw2/`。
+范围：2026-12-15 下午 ICE x86 这一轮（buildroot 2019.02 + intel-4.14 + QEMU 启动验证）。
+技术汇总：`docs/FINDINGS.md`；启动日志：`evidence/ice-414-boot.log`。
+AP HW2 的补丁/脚本/产物另见 `patches/ap-hw2/` 与 `records/ap-hw2/`。
 
 ---
 
-## 1. 最快复现：直接启动归档产物（已验证）
+## 1. 直接用归档产物启动
+
+> 仓库不包含 `bzImage`、`rootfs.squashfs`、`ice-boot.cpio` 等二进制；需要时先按记录重建，或把本地归档文件补回 `records/ice-414/`。
 
 不重编，直接启动归档的内核和内存盘：
 
@@ -17,10 +19,10 @@ AP HW2 的补丁/脚本/产物另见 `patches/ap-hw2/` 与 `out/ap-hw2/`。
 **从 Windows 侧执行**：
 
 ```powershell
-wsl -e bash /mnt/d/study/ai-jms/tesla-build/out/ice-414/boot-ice-4.14.sh
+wsl -e bash records/ice-414/boot-ice-4.14.sh
 ```
 
-（已进入 WSL 的话：`bash /mnt/d/study/ai-jms/tesla-build/out/ice-414/boot-ice-4.14.sh`）
+（已进入 WSL 的话：`bash records/ice-414/boot-ice-4.14.sh`）
 
 **预期关键输出**（约 3 秒后自动 poweroff，QEMU 退出并回到 shell）：
 
@@ -35,7 +37,7 @@ ICE-USERLAND-OK
 [   ...] reboot: Power down
 ```
 
-**这些文件在 `out/ice-414/`**：
+**这些文件在 `records/ice-414/`**：
 
 | 文件 | 大小 | SHA-256 |
 |---|---|---|
@@ -76,7 +78,7 @@ ICE-USERLAND-OK
 
 - **`patches/ice-414/`**：这一轮的源码补丁、配置、启动内存盘脚本。逐项说明见 `patches/ice-414/README.md`。
 - **`patches/host-tools/`**：之前只在 WSL 构建树里的 host 工具兼容补丁（AP/ICE 共用，含 package 补丁、Buildroot hook 和应用脚本）。详见 `patches/host-tools/README.md`。
-- **`patches/ap-hw2/`**：AP HW2 的 Buildroot 配置、3.18 内核私有同级仓库路径补丁、rootfs 设备节点/属主修复脚本；产物在 `out/ap-hw2/`。详见 `patches/ap-hw2/README.md`。
+- **`patches/ap-hw2/`**：AP HW2 的 Buildroot 配置、3.18 内核私有同级仓库路径补丁、rootfs 设备节点/属主修复脚本；产物在 `records/ap-hw2/`。详见 `patches/ap-hw2/README.md`。
 - 关键点：
   - Buildroot 源树的 10 个文件改动（host flags、下载缓存、hash、fakeroot/mknod 跳过、zip 本地源等）；
   - dbus 1.12.10 的 capicxx 扩展 API 补丁（核心是 capicxx 自带的 3 个必需补丁 + 1 处适配）；
@@ -88,7 +90,7 @@ ICE-USERLAND-OK
 
 ### 还没收进包里的
 
-host 工具兼容补丁已导出到 `patches/host-tools/`；AP HW2 的内核私有路径补丁、配置、rootfs 设备节点/属主修复脚本和产物已导出到 `patches/ap-hw2/`、`out/ap-hw2/`。仍未包含：
+host 工具兼容补丁已导出到 `patches/host-tools/`；AP HW2 的内核私有路径补丁、配置、rootfs 设备节点/属主修复脚本和产物已导出到 `patches/ap-hw2/`、`records/ap-hw2/`。仍未包含：
 
 - AP HW3 rootfs、HW2.5、HW4 等未构建部分；
 - 一次完整的 clean buildroot 重建验证（当前只做了补丁级/局部行为级验证）。
@@ -106,8 +108,8 @@ host 工具兼容补丁已导出到 `patches/host-tools/`；AP HW2 的内核私�
 ## 4. 重新生成内存盘
 
 ```bash
-cd /mnt/d/study/ai-jms/tesla-build/patches/ice-414/initrd
-./make-initrd.sh /mnt/d/study/ai-jms/tesla-build/out/ice-414/rootfs.squashfs /tmp/ice-boot.cpio
+cd patches/ice-414/initrd
+./make-initrd.sh ../../records/ice-414/rootfs.squashfs /tmp/ice-boot.cpio
 ```
 
 脚本需要 root 来 `mknod`；用 static busybox（`apt install busybox-static`；找不到时设置 `BUSYBOX=...`）。
@@ -123,5 +125,5 @@ cd /mnt/d/study/ai-jms/tesla-build/patches/ice-414/initrd
 3. 内核 4.14 的 `ATA_PIIX` / `BLK_DEV_SD` 是模块，本次没装进 rootfs；启动靠 built-in 的 loop + squashfs。
 4. rootfs 的 `runit-init` 缺 `rcS` / service，无法当根文件系统独立起系统。
 5. host 工具兼容补丁与 AP HW2 的非 host 材料均已导出，但没有跑过完整 clean rebuild 验证（见 §3）。
-6. 本包不包含 AP HW3 rootfs；AP HW2 的内核补丁、rootfs 脚本与产物在 `patches/ap-hw2/`、`out/ap-hw2/`。
+6. 本包不包含 AP HW3 rootfs；AP HW2 的内核补丁、rootfs 脚本与产物在 `patches/ap-hw2/`、`records/ap-hw2/`。
 7. 归档 rootfs 是在把 `.config` 切换到 4.14 之前用同一 buildroot 树编出的（`ice-mrb`，glibc 已按 headers 4.14 构建）；之后只重编了内核，没有把 4.14 的模块装进 rootfs。

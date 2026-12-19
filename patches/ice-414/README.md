@@ -5,9 +5,9 @@
 
 这包里是让 ICE x86 从「内核能跑」推进到「内核 + buildroot glibc 用户态能在 QEMU 跑」这一轮用到的**源码级补丁**、配置和启动内存盘脚本。
 
-> **先读这条**：本包已把这一轮的源码补丁、配置和启动材料固化了；更早的 host 工具兼容补丁已另存到 `patches/host-tools/`（AP/ICE 共用，包含全部 package 级补丁和构建所需的 Buildroot hook）。两份合计覆盖已识别的主机工具级修补，但仍**不是**一条命令的 clean 重编脚本：还需要按顺序应用、准备宿主依赖，且没有跑过完整 clean rebuild 验证；AP HW2 的内核私有路径补丁、rootfs 设备节点脚本和产物已另存到 `../ap-hw2/`、`../../out/ap-hw2/`。
+> **先读这条**：本包已把这一轮的源码补丁、配置和启动材料固化了；更早的 host 工具兼容补丁已另存到 `patches/host-tools/`（AP/ICE 共用，包含全部 package 级补丁和构建所需的 Buildroot hook）。两份合计覆盖已识别的主机工具级修补，但仍**不是**一条命令的 clean 重编脚本：还需要按顺序应用、准备宿主依赖，且没有跑过完整 clean rebuild 验证；AP HW2 的内核私有路径补丁、rootfs 设备节点脚本和产物已另存到 `../ap-hw2/`、`../../records/ap-hw2/`。
 >
-> 这包当前能可靠复现的是：**（a）用 `out/ice-414/` 归档产物重跑 QEMU 启动（已复测）；（b）这一轮的源码补丁内容、配置和应用顺序。**
+> 这包当前能可靠复现的是：**（a）用 `records/ice-414/` 归档产物重跑 QEMU 启动（已复测）；（b）这一轮的源码补丁内容、配置和应用顺序。**
 
 ## 1. 文件清单
 
@@ -56,8 +56,8 @@
 应用时机：内核源码解压后、编译前，在 `output-ice/build/linux-62a.../` 里：
 
 ```bash
-patch -p1 < /mnt/d/study/ai-jms/tesla-build/patches/ice-414/kernel-4.14/0001-scripts-Makefile-host-crypto.patch
-patch -p1 < /mnt/d/study/ai-jms/tesla-build/patches/ice-414/kernel-4.14/0002-tools-objtool-host-zstd.patch
+patch -p1 < patches/ice-414/kernel-4.14/0001-scripts-Makefile-host-crypto.patch
+patch -p1 < patches/ice-414/kernel-4.14/0002-tools-objtool-host-zstd.patch
 ```
 
 （也可以用 `make O=... linux-extract` 先把源码解出来再打。若你宿主的 libzstd 路径不同，改 `0002` 里的地址。）
@@ -66,7 +66,7 @@ patch -p1 < /mnt/d/study/ai-jms/tesla-build/patches/ice-414/kernel-4.14/0002-too
 - `initrd/init`：initramfs 的 `/init`：挂 proc/sys/devtmpfs，`losetup` 挂 `/rootfs.squashfs`，chroot 进 rootfs，跑目标 `busybox` / `libc.so.6 --version` / `openssl version`，然后 poweroff。
 - `initrd/make-initrd.sh ROOTFS.squashfs OUTPUT.cpio`：用 static busybox（建议 `apt install busybox-static`）重做 `ice-boot.cpio`。
 
-QEMU 参数记录在 `../../out/ice-414/boot-ice-4.14.sh`。
+QEMU 参数记录在 `../../records/ice-414/boot-ice-4.14.sh`。
 
 ## 2. 应用顺序（源码级）
 
@@ -84,11 +84,11 @@ QEMU 参数记录在 `../../out/ice-414/boot-ice-4.14.sh`。
 - Qt `0017`、`0018`、内核两个补丁：已在各自 clean 源文件上 `patch -p1 --dry-run` 通过。
 - Qt `0019`：已验证可在空目录创建 6 个 `.uic/release-shared/*.h`（GNU patch 会建目录）。
 - Buildroot 源树补丁：已在 HEAD 的 10 个文件上 `git apply` 通过。
-- 归档 `out/ice-414/` 的 `bzImage` + `ice-boot.cpio`：从 D 盘（`/mnt/d`）用 QEMU 复测通过；用 `initrd/make-initrd.sh` 重新生成的内存盘也启动通过。
+- 归档 `records/ice-414/` 的 `bzImage` + `ice-boot.cpio`：从本地归档用 QEMU 复测通过；用 `initrd/make-initrd.sh` 重新生成的内存盘也启动通过。
 - host 工具补丁见 `../host-tools/README.md`：13 个 package 补丁已在 clean 源 + 既有补丁基础上 `patch --dry-run` 通过，应用脚本已在 buildroot HEAD + 本包 Buildroot patch 的临时 worktree 上跑通，vsomeip CRLF 修正已验证；e2fsprogs hook 与完整 clean rebuild 尚未验证。
 
 ## 4. 目前仍不包含
 - 上游修正；这些都是本地构建补丁。
-- AP HW3 rootfs（AP HW2 的内核路径补丁、rootfs 脚本与产物在 `../ap-hw2/` 和 `../../out/ap-hw2/`）。
+- AP HW3 rootfs（AP HW2 的内核路径补丁、rootfs 脚本与产物在 `../ap-hw2/` 和 `../../records/ap-hw2/`）。
 - 官方 Tesla initramfs（公开仓库缺 `libheci`）；Tesla 的 init/UI 不公开。
 - 完整 clean rebuild 的验证（host 工具与 AP HW2 材料均已导出；全量重建未执行）。

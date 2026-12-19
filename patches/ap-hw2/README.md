@@ -23,7 +23,7 @@
   - **不要**放进 `BR2_LINUX_KERNEL_PATCH`：它也会作用于 linux-headers，而这里的 headers 是 4.14.109（内核是 3.18.123），版本不同。按 ICE 的做法，在 kernel 源码解压后手动打：
     ```bash
     cd /home/builder/buildroot/output/build/linux-ea93e1a541bbcefa644348b685a6c067a509c63e
-    patch -p1 < /mnt/d/study/ai-jms/tesla-build/patches/ap-hw2/kernel-3.18/0001-tegra-in-tree-paths.patch
+    patch -p1 < patches/ap-hw2/kernel-3.18/0001-tegra-in-tree-paths.patch
     ```
   - 这个补丁只针对 **AP HW2 buildroot 的 3.18.123 内核**；HW3 的 standalone 4.14 内核没有使用这个补丁。
 - `rootfs/rebuild-rootfs.sh`（以及 Windows 入口 `rootfs/rebuild-rootfs.ps1`）
@@ -38,14 +38,14 @@
 3. 把 `configs/ap-hw2.config` 作为 `<O>/.config`（或按 `ap-hw2_defconfig` 起步）。
 4. 先让 buildroot 把内核源码解压出来（例如 `make O=<O> linux-extract`），在 `linux-ea93.../` 里打 `kernel-3.18/0001-...patch`，再继续构建。
 5. 构建完成后，以 root 运行 `rootfs/rebuild-rootfs.sh`，补设备节点/属主并重压 `rootfs.squashfs`。
-6. 产物形态见 `out/ap-hw2/`。
+6. 产物形态见 `records/ap-hw2/`。
 
 ## 3. 验证情况
 
 - `kernel-3.18/0001-...patch`：已在 clean 的 3.18.123 源码树上 `patch -p1 --dry-run` 通过并实际应用验证。
-- `rebuild-rootfs.sh`：之前已实际跑过；当前 `out/ap-hw2/rootfs.squashfs` 里 `/dev/console`、`/dev/null` 存在且属 root。
+- `rebuild-rootfs.sh`：之前已实际跑过；当前 `records/ap-hw2/rootfs.squashfs` 里 `/dev/console`、`/dev/null` 存在且属 root。
 - AP 构建产物：`ap-hw2` buildroot 最终编出 `Image`、`rootfs.squashfs`、`initramfs.cpio.xz`、3 个 dtb；最终构建日志 9640 行、`Error/No rule` 0。
-- `qemu-user` 运行 HW2 rootfs 的日志在 `out/ap-hw2/hw2-user-run.log`：busybox 1.29.3、OpenSSL 1.1.1a 能跑。
+- `qemu-user` 运行 HW2 rootfs 的日志在 `records/ap-hw2/hw2-user-run.log`：busybox 1.29.3、OpenSSL 1.1.1a 能跑。
 - **没有做 boot 验证**：QEMU arm64 没有 Tegra186 机器模型，只能真机/专用模拟器。
 - **没有在本轮重新做完整 clean build**（全量需要数小时）；host 工具级补丁已由 host-tools 覆盖。
 
